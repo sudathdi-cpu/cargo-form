@@ -23,8 +23,11 @@ h2{margin:0 0 1mm;font-size:12pt}
 .f input{border-bottom:1px dotted #000}
 .f.a{height:15.5mm;align-items:flex-start}
 .f.a b{line-height:5mm;padding-top:.3mm}
-.f.a textarea{flex:1;min-width:0;height:15.5mm;border:0;resize:none;overflow:hidden;font-family:inherit;font-size:11pt;line-height:5mm;color:#000;padding:.3mm 1.5mm 0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 4.4mm,#000 4.4mm,#000 5mm)}
-textarea:focus{outline:2px solid #1a73e8;background-color:#eef5ff}
+.tl{position:relative;flex:1;min-width:0;height:15.5mm}
+.tl i{position:absolute;left:0;right:0;border-bottom:1px dotted #000}
+.tl i:nth-child(1){top:4.6mm}.tl i:nth-child(2){top:9.6mm}.tl i:nth-child(3){top:14.6mm}
+.f.a textarea{position:relative;width:100%;height:15.5mm;border:0;resize:none;overflow:hidden;font-family:inherit;font-size:11pt;line-height:5mm;color:#000;padding:.3mm 1.5mm 0;background:transparent}
+textarea:focus{outline:2px solid #1a73e8;background-color:rgba(26,115,232,.1)}
 .mid{display:flex;justify-content:flex-end;align-items:center;gap:5mm;margin:2mm 0 2mm;font-weight:700;font-size:10pt}
 .mid label{display:block;text-align:right;margin:1mm 0}
 .mid input[type=checkbox]{width:4.5mm;height:4.5mm;vertical-align:middle;accent-color:#000}
@@ -50,8 +53,8 @@ th{background:#b9bcc0}
 <div class="head"><h1 contenteditable data-k="h_t">BRESCIA AIR CARGO</h1><div contenteditable data-k="h_a">SD WORLD, VIA SAN FAUSTINO, N. 27A,<br>BRESCIA</div></div>
 <div class="hot"><span class="tag">Hotline / WhatsApp</span> <span><span contenteditable data-k="h_p1">327 084 8349</span></span><br><span><span contenteditable data-k="h_p2">351 358 5306</span></span></div>
 <div class="two">
-<div><h2>Sender</h2><div class="f"><b>Name :</b><input data-k="sn" spellcheck="true"></div><div class="f"><b>Document No :</b><input data-k="sd"></div><div class="f a"><b>Address :</b><textarea data-k="sa" rows="3" spellcheck="true"></textarea></div><div class="f"><b>Tel. No :</b><input data-k="st" type="tel"></div></div>
-<div><h2><u>Deliver To</u></h2><div class="f"><b>Name :</b><input data-k="dn" spellcheck="true"></div><div class="f a"><b>Address :</b><textarea data-k="da" rows="3" spellcheck="true"></textarea></div><div class="f"><b>Tel. No :</b><input data-k="dt" type="tel"></div></div>
+<div><h2>Sender</h2><div class="f"><b>Name :</b><input data-k="sn" spellcheck="true"></div><div class="f"><b>Document No :</b><input data-k="sd"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="sa" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="st" type="tel"></div></div>
+<div><h2><u>Deliver To</u></h2><div class="f"><b>Name :</b><input data-k="dn" spellcheck="true"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="da" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="dt" type="tel"></div></div>
 </div>
 <div class="mid"><div><label>HOME DELIVERY <input type="checkbox" data-k="hd"></label><label>WENNAPPUWA BRANCH <input type="checkbox" data-k="wb"></label></div>Box No.<input class="box" data-k="box" value="BSD"></div>
 <table><thead><tr><th>ITEM</th><th class="q">QTY</th><th>ITEM</th><th class="q">QTY</th></tr></thead><tbody id="tb"></tbody></table>
