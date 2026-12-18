@@ -48,7 +48,7 @@ th{background:#b9bcc0}
 @page{size:A4;margin:0}
 @media print{.bar,#sug{display:none!important}body{background:#fff}.sheet{zoom:1!important;margin:0;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
 </style></head><body>
-<div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="add">Add row</button><button id="nw">New form</button><span id="net"></span></div>
+<div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
 <div class="sheet" id="sheet">
 <div class="head"><h1 contenteditable data-k="h_t">BRESCIA AIR CARGO</h1><div contenteditable data-k="h_a">SD WORLD, VIA SAN FAUSTINO, N. 27A,<br>BRESCIA</div></div>
 <div class="hot"><span class="tag">Hotline / WhatsApp</span> <span><span contenteditable data-k="h_p1">327 084 8349</span></span><br><span><span contenteditable data-k="h_p2">351 358 5306</span></span></div>
@@ -124,5 +124,11 @@ document.getElementById("was").onclick=function(){wa("st")};
 document.getElementById("war").onclick=function(){wa("dt")};
 document.getElementById("pr").onclick=function(){ttl();window.print()};
 document.getElementById("nw").onclick=function(){if(!confirm("Clear this form? Header text stays."))return;Object.keys(D).forEach(function(k){if(k.indexOf("h_")!=0)delete D[k]});save();location.reload()};
+function bkName(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return "cargo-backup-"+d.toISOString().slice(0,16).replace("T","_").replace(":","-")+".json"}
+document.getElementById("sb").onclick=function(){var n=bkName(),f=new File([JSON.stringify(D)],n,{type:"application/json"});
+if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).catch(function(){})}
+else{var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000)}};
+document.getElementById("lb").onclick=function(){document.getElementById("lf").click()};
+document.getElementById("lf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||typeof j!="object"||Array.isArray(j))throw 0;if(!confirm("Load this backup? Current form data will be replaced."))return;D=j;save();location.reload()}catch(x){alert("This is not a valid backup file")}};r.readAsText(f)};
 function fit(){document.getElementById("sheet").style.zoom=Math.min(1,(innerWidth-8)/794)}addEventListener("resize",fit);fit();
 </script></body></html>
