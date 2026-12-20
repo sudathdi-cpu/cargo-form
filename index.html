@@ -35,6 +35,7 @@ textarea:focus{outline:2px solid #1a73e8;background-color:rgba(26,115,232,.1)}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 th,td{border:1px solid #000;height:6.3mm;padding:0;font-size:11pt}
 th{background:#b9bcc0}
+.it{font-size:10pt}
 .q{width:17mm}.q input{text-align:center}
 .tot{display:flex;justify-content:flex-end;margin-top:3mm;font-weight:700}
 .tot span,.tot input{border:1.5px solid #000;height:9mm;line-height:8mm;text-align:center}
@@ -48,13 +49,13 @@ th{background:#b9bcc0}
 @page{size:A4;margin:0}
 @media print{.bar,#sug{display:none!important}body{background:#fff}.sheet{zoom:1!important;margin:0;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
 </style></head><body>
-<div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
+<div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="war2">WhatsApp to Receiver 2</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
 <div class="sheet" id="sheet">
 <div class="head"><h1 contenteditable data-k="h_t">BRESCIA AIR CARGO</h1><div contenteditable data-k="h_a">SD WORLD, VIA SAN FAUSTINO, N. 27A,<br>BRESCIA</div></div>
-<div class="hot"><span class="tag">Hotline / WhatsApp</span> <span><span contenteditable data-k="h_p1">327 084 8349</span></span><br><span><span contenteditable data-k="h_p2">351 358 5306</span></span></div>
+<div class="hot"><span class="tag">Hotline / WhatsApp</span> <span><span contenteditable data-k="h_p1">327 084 8349</span></span><br><span><span contenteditable data-k="h_p2">351 358 5306</span></span><br><span><span contenteditable data-k="h_p3">334 191 0766</span></span></div>
 <div class="two">
 <div><h2>Sender</h2><div class="f"><b>Name :</b><input data-k="sn" spellcheck="true"></div><div class="f"><b>Document No :</b><input data-k="sd"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="sa" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="st" type="tel"></div></div>
-<div><h2><u>Deliver To</u></h2><div class="f"><b>Name :</b><input data-k="dn" spellcheck="true"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="da" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="dt" type="tel"></div></div>
+<div><h2><u>Deliver To</u></h2><div class="f"><b>Name :</b><input data-k="dn" spellcheck="true"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="da" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="dt" type="tel"></div><div class="f"><b>Tel. No 2 :</b><input data-k="dt2" type="tel"></div></div>
 </div>
 <div class="mid"><div><label>HOME DELIVERY <input type="checkbox" data-k="hd"></label><label>WENNAPPUWA BRANCH <input type="checkbox" data-k="wb"></label></div>Box No.<input class="box" data-k="box" value="BSD"></div>
 <table><thead><tr><th>ITEM</th><th class="q">QTY</th><th>ITEM</th><th class="q">QTY</th></tr></thead><tbody id="tb"></tbody></table>
@@ -68,7 +69,9 @@ th{background:#b9bcc0}
 <script>
 var L="PASTA,BISCUITS,STATIONERIES,POTATO CHIPS,CAKE,CLOTHES,SHOES,BABY FOOD,PAMPAS,BOOKS,FOOD OIL,COSMETICS,SHAMPOO,NUTS/SEEDS,CREAM,TIN FOOD,DETERGENT,SHOWER GEL,DRINKS".split(","),
 R="CLEANING,MILK,MILK POWDER,OIL,CHOCOLATE,HAND BAG / SCHOOL BAG,TOFFEE PACK,CHEESE / GRANA".split(",");
-var WORDS=L.concat(R,"FRUITS,APPLE,ORANGE,BANANA,MANGO,GRAPES,COCONUT,DATES,DRIED FRUITS,VEGETABLES,ONION,GARLIC,POTATO,SPICES,CHILLI POWDER,CURRY POWDER,TEA,COFFEE,SUGAR,RICE,FLOUR,SALT,CASHEW,DRY FISH,SWEETS,JAM,HONEY,PERFUME,SOAP,TOOTHPASTE,TOWEL,BEDSHEET,BLANKET,TOYS,MEDICINES,MOBILE PHONE,ELECTRONICS,WATCH,JEWELLERY,KITCHENWARE,UNDERWEAR,SAREE / SARONG,CHRISTMAS DECORATION,KNIVES,SCISSORS,PLASTIC ITEMS,GIFT ITEMS,UMBRELLA,LIGHTS / BULBS,SOUP PACK".split(","));
+var E="PASTA|පාස්ටා|pasta;BISCUITS|බිස්කට්|biskat biscuit biscut;STATIONERIES|ලිපි ද්‍රව්‍ය|pen pensil potha stationery;POTATO CHIPS|චිප්ස්|chips;CAKE|කේක්|cake keik;CLOTHES|ඇඳුම්|anduma andum redi;SHOES|සපත්තු|sapattu sapathu;BABY FOOD|ළමා ආහාර|lama ahara baby;PAMPAS|ඩයපර්|diaper pampas;BOOKS|පොත්|poth potha pothe;FOOD OIL|ආහාර තෙල්|thel thail oil;COSMETICS|රූපලාවණ්‍ය ද්‍රව්‍ය|cosmetic makeup;SHAMPOO|ෂැම්පු|shampoo sampu;NUTS/SEEDS|ඇට වර්ග|ata nuts seeds;CREAM|ක්‍රීම්|cream krim;TIN FOOD|ටින් ආහාර|tin malu tinfood;DETERGENT|සබන් කුඩු|sabankudu kudu washing;SHOWER GEL|ෂවර් ජෙල්|shower gel;DRINKS|බීම|bima drink;CLEANING|පිරිසිදු කිරීමේ ද්‍රව්‍ය|pirisidu clean;MILK|කිරි|kiri;MILK POWDER|කිරිපිටි|kiripiti kiri piti;OIL|තෙල්|thel thail;CHOCOLATE|චොකලට්|chocolate chocolet;HAND BAG / SCHOOL BAG|බෑග්|bag handbag schoolbag;TOFFEE PACK|ටොෆි|toffee tofi;CHEESE / GRANA|චීස්|cheese chis grana;FRUITS|පලතුරු|palathuru fruit;APPLE|ඇපල්|apple appal;ORANGE|දොඩම්|dodam orange;BANANA|කෙසෙල්|kesel banana;MANGO|අඹ|amba mango;GRAPES|මිදි|midi grapes;COCONUT|පොල්|pol coconut;DATES|ඉඳි|indi dates;DRIED FRUITS|වියළි පලතුරු|wiyali dried;VEGETABLES|එළවළු|elawalu vegetable;ONION|ළූණු|lunu onion;GARLIC|සුදුළූණු|sudulunu garlic;POTATO|අල|ala potato;SPICES|කුළුබඩු|kulubadu spice;CHILLI POWDER|මිරිස් කුඩු|miris kudu chilli;CURRY POWDER|කරි කුඩු|curry kudu;TEA|තේ|the thae tea;COFFEE|කෝපි|kopi coffee;SUGAR|සීනි|seeni sini sugar;RICE|සහල්|sahal bath rice;FLOUR|පිටි|piti flour;SALT|ලුණු|lunu salt;CASHEW|කජු|kaju cashew;DRY FISH|කරවල|karawala dry fish;SWEETS|රසකැවිලි|kawili kavili sweet;JAM|ජෑම්|jam;HONEY|මී පැණි|mee pani honey;PERFUME|සුවඳ විලවුන්|suwanda perfume;SOAP|සබන්|saban soap;TOOTHPASTE|දත් පේස්ට්|dath paste toothpaste;TOWEL|තුවාය|tuwaya towel;BEDSHEET|ඇඳ ඇතිරිලි|anda athirili bedsheet;BLANKET|බ්ලැන්කට්|blanket;TOYS|සෙල්ලම් බඩු|sellam badu toys;MEDICINES|ඖෂධ|osu osuwa medicine;MOBILE PHONE|ජංගම දුරකථන|phone mobile;ELECTRONICS|විදුලි උපකරණ|widuli upakarana electronic;WATCH|ඔරලෝසු|orolosuwa watch;JEWELLERY|ආභරණ|abharana jewellery;KITCHENWARE|මුළුතැන්ගෙය බඩු|mulutange kitchen;UNDERWEAR|යටි ඇඳුම්|yati anduma underwear;SAREE / SARONG|සාරි / සරම්|sari sarama saree sarong;CHRISTMAS DECORATION|නත්තල් සැරසිලි|naththal christmas;KNIVES|පිහි|pihi knife;SCISSORS|කතුරු|kathuru scissors;PLASTIC ITEMS|ප්ලාස්ටික් භාණ්ඩ|plastic;GIFT ITEMS|තෑගි|thagi gift;UMBRELLA|කුඩය|kudaya umbrella;LIGHTS / BULBS|බල්බ|bulb light;SOUP PACK|සුප් පැකට්|soup".split(";").map(function(x){var p=x.split("|");return{en:p[0],si:p[1],al:(p[2]||"").split(" ")}}),M={};
+E.forEach(function(e){M[e.en]=e});
+function lab(n){var e=M[n];return e?n+" - "+e.si:n}
 var K="bac_paper_v1",D={};try{D=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}}
 var tb=document.getElementById("tb"),rows=0,sug=document.getElementById("sug"),cur=null,list=[],sel=-1,timer;
@@ -76,23 +79,27 @@ function bind(el){var k=el.dataset.k;if(k in D){if(el.type=="checkbox")el.checke
 el.addEventListener("input",function(){D[k]=el.type=="checkbox"?el.checked:el.isContentEditable?el.innerText:el.value;save()})}
 function addRow(){var i=rows++,tr=document.createElement("tr");
 tr.innerHTML=[0,1].map(function(c){return '<td><input class="it" data-k="i'+c+'_'+i+'" data-c="'+c+'" data-r="'+i+'" autocomplete="off" spellcheck="true"></td><td class="q"><input data-k="q'+c+'_'+i+'" data-c="'+c+'" data-r="'+i+'" inputmode="numeric"></td>'}).join("");
-tb.appendChild(tr);var a=tr.querySelectorAll(".it");a[0].value=L[i]||"";a[1].value=R[i]||"";tr.querySelectorAll("input").forEach(bind)}
+tb.appendChild(tr);var a=tr.querySelectorAll(".it");a[0].value=L[i]?lab(L[i]):"";a[1].value=R[i]?lab(R[i]):"";tr.querySelectorAll("input").forEach(bind)}
 function close(){sug.style.display="none";sel=-1;list=[];clearTimeout(timer)}
 function draw(){if(!list.length){sug.style.display="none";return}sug.innerHTML="";list.forEach(function(w,n){var li=document.createElement("li");li.textContent=w;li.setAttribute("role","option");li.setAttribute("aria-selected",n==sel);li.onpointerdown=function(e){e.preventDefault();pick(w)};sug.appendChild(li)});
 var r=cur.getBoundingClientRect();sug.style.left=(r.left+scrollX)+"px";sug.style.top=(r.bottom+scrollY)+"px";sug.style.display="block"}
-function pick(w){var el=cur;el.value=w;D[el.dataset.k]=w;save();close();qty(el)}
+function pick(w){var el=cur;el.value=w;D[el.dataset.k]=w;save();close();qty(el);tr(el,w)}
+function tr(el,w){if(w.indexOf(" - ")>-1)return;var si=/[\u0D80-\u0DFF]/.test(w),u="https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl="+(si?"si":"en")+"&tl="+(si?"en":"si")+"&q="+encodeURIComponent(w);
+fetch(u).then(function(r){return r.json()}).then(function(j){var t=(j[0]||[]).map(function(x){return x[0]}).join("").trim();if(!t||el.value!==w)return;var v=si?t.toUpperCase()+" - "+w:w+" - "+t;el.value=v;D[el.dataset.k]=v;save()}).catch(function(){})}
 function qty(el){el.parentNode.nextElementSibling.firstChild.focus()}
 function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=c}return p[b.length]}
 var net=document.getElementById("net");
-function suggest(el){cur=el;sel=-1;var v=el.value.trim().toUpperCase();clearTimeout(timer);if(!v){close();return}
-list=WORDS.filter(function(w){return w.indexOf(v)>-1}).sort(function(a,b){return a.indexOf(v)-b.indexOf(v)}).slice(0,6);
-if(list.length<3&&v.length>2)WORDS.forEach(function(w){if(list.length<6&&list.indexOf(w)<0&&Math.min(lev(w.slice(0,v.length),v),lev(w.slice(0,v.length+1),v))<=1)list.push(w)});
+function suggest(el){cur=el;sel=-1;var raw=el.value.trim(),v=raw.toUpperCase(),lo=raw.toLowerCase();clearTimeout(timer);if(!raw){close();return}
+list=[];var seen={};function add(t){if(!seen[t]&&list.length<12){seen[t]=1;list.push(t)}}
+var m=[];E.forEach(function(e){var s=99,x=e.en.indexOf(v);if(x>-1)s=x;if(e.si.indexOf(raw)>-1)s=Math.min(s,2);e.al.forEach(function(a){if(a){var y=a.indexOf(lo);if(y>-1)s=Math.min(s,y)}});if(s<99)m.push([s,e])});
+m.sort(function(a,b){return a[0]-b[0]});m.slice(0,6).forEach(function(x){add(lab(x[1].en))});
+if(list.length<3&&lo.length>2)E.forEach(function(e){if(list.length>=6)return;var ok=[e.en.toLowerCase()].concat(e.al).some(function(a){return a&&Math.min(lev(a.slice(0,lo.length),lo),lev(a.slice(0,lo.length+1),lo))<=1});if(ok)add(lab(e.en))});
 draw();
-var sp=v.lastIndexOf(" "),pre=sp>-1?v.slice(0,sp+1):"",w=v.slice(sp+1);if(w.length<2)return;
-timer=setTimeout(function(){var q=encodeURIComponent(w.toLowerCase());
-Promise.all(["https://api.datamuse.com/sug?max=6&s=","https://api.datamuse.com/words?max=6&sp="].map(function(u){return fetch(u+q).then(function(r){return r.json()})})).then(function(a){
-if(cur!==el||document.activeElement!==el||el.value.trim().toUpperCase()!==v)return;
-a[0].concat(a[1]).forEach(function(x){var t=pre+x.word.toUpperCase();if(list.indexOf(t)<0&&list.length<10)list.push(t)});draw();net.textContent="Online: spelling suggestions ON"}).catch(function(){net.textContent="Offline: built-in item list only"})},200)}
+var sp=v.lastIndexOf(" "),pre=sp>-1?v.slice(0,sp+1):"",w=v.slice(sp+1);if(w.length<2||/[\u0D80-\u0DFF]/.test(w))return;
+timer=setTimeout(function(){var q=encodeURIComponent(w.toLowerCase()),ok=0;
+var p=["https://api.datamuse.com/sug?max=6&s=","https://api.datamuse.com/words?max=6&sp="].map(function(u){return fetch(u+q).then(function(r){return r.json()}).then(function(a){ok=1;return a.map(function(x){return pre+x.word.toUpperCase()})}).catch(function(){return[]})});
+p.push(fetch("https://inputtools.google.com/request?itc=si-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=demopage&text="+q).then(function(r){return r.json()}).then(function(j){ok=1;return(j[0]=="SUCCESS"?j[1][0][1]:[]).map(function(x){return pre+x})}).catch(function(){return[]}));
+Promise.all(p).then(function(a){if(cur!==el||document.activeElement!==el||el.value.trim().toUpperCase()!==v)return;a.forEach(function(r){r.forEach(add)});draw();net.textContent=ok?"Online: English + Sinhala suggestions ON":"Offline: built-in item list only"})},200)}
 tb.addEventListener("input",function(e){if(e.target.classList.contains("it"))suggest(e.target)});
 tb.addEventListener("focusout",close);
 tb.addEventListener("keydown",function(e){var el=e.target,open=sug.style.display=="block",k=e.key;
@@ -118,10 +125,11 @@ if(t.charAt(0)!="+"){if(p.indexOf("00")==0)p=p.slice(2);else if(p.length==10&&p.
 if(t.replace(/\D/g,"").length<9){alert("Phone number eka hariyata type karanna");return}
 var items=[];for(var c=0;c<2;c++)for(var r=0;r<rows;r++){var n=g("i"+c+"_"+r),q=g("q"+c+"_"+r);if(n&&q&&q!="0")items.push("• "+n+" x "+q)}
 var on=function(n){return document.querySelector('[data-k="'+n+'"]').checked};
-var m=["*BRESCIA AIR CARGO*","Date: "+g("date").split("-").reverse().join("/"),"Box No: "+g("box"),"","*Sender:* "+g("sn")+" "+g("st"),"*Deliver To:* "+g("dn")+" "+g("dt"),g("da"),on("hd")?"HOME DELIVERY":"",on("wb")?"WENNAPPUWA BRANCH":"","","*Items:*"].concat(items,["","Total Weight: "+g("wt")+" Kg","","අපේ සේවාවන් ලබා ගත් ඔබට බොහොම ස්තූතියි","Hotline: 327 084 8349 / 351 358 5306"]).join("\n");
+var m=["*BRESCIA AIR CARGO*","Date: "+g("date").split("-").reverse().join("/"),"Box No: "+g("box"),"","*Sender:* "+g("sn")+" "+g("st"),"*Deliver To:* "+g("dn")+" "+g("dt")+(g("dt2")?" / "+g("dt2"):""),g("da"),on("hd")?"HOME DELIVERY":"",on("wb")?"WENNAPPUWA BRANCH":"","","*Items:*"].concat(items,["","Total Weight: "+g("wt")+" Kg","","අපේ සේවාවන් ලබා ගත් ඔබට බොහොම ස්තූතියි","Hotline: 327 084 8349 / 351 358 5306 / 334 191 0766"]).join("\n");
 window.open("https://wa.me/"+p+"?text="+encodeURIComponent(m),"_blank")}
 document.getElementById("was").onclick=function(){wa("st")};
 document.getElementById("war").onclick=function(){wa("dt")};
+document.getElementById("war2").onclick=function(){wa("dt2")};
 document.getElementById("pr").onclick=function(){ttl();window.print()};
 document.getElementById("nw").onclick=function(){if(!confirm("Clear this form? Header text stays."))return;Object.keys(D).forEach(function(k){if(k.indexOf("h_")!=0)delete D[k]});save();location.reload()};
 function bkName(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return "cargo-backup-"+d.toISOString().slice(0,16).replace("T","_").replace(":","-")+".json"}
