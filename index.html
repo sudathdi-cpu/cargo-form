@@ -47,9 +47,25 @@ th{background:#b9bcc0}
 #sug{position:absolute;display:none;background:#fff;color:#000;border:1px solid #555;box-shadow:0 4px 12px #0004;min-width:60mm;z-index:5;margin:0;padding:0;list-style:none}
 #sug li{padding:6px 10px;cursor:pointer}#sug li[aria-selected=true]{background:#1a73e8;color:#fff}
 @page{size:A4;margin:0}
-@media print{.bar,#sug{display:none!important}body{background:#fff}.sheet{zoom:var(--pz,1)!important;margin:0 auto;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
-</style></head><body>
+@media print{.bar,#sug,#login,#cl{display:none!important}body{background:#fff}.sheet{zoom:var(--pz,1)!important;margin:0 auto;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
+body:not(.locked) #login{display:none}
+body.locked .bar,body.locked .sheet{display:none}
+.card{background:#fff;color:#000;color-scheme:light;border-radius:10px;padding:18px;width:100%;max-width:340px;box-shadow:0 6px 24px #0004}
+.card h2{margin:0 0 10px;font-size:18px}
+.card input{border:1px solid #888;border-radius:6px;padding:9px;margin:4px 0 8px;width:100%;font-size:16px;background:#fff;color:#000}
+.card button{font:inherit;font-weight:700;padding:9px 14px;cursor:pointer}
+.err{color:#c00;font-size:13px;min-height:18px;margin-bottom:6px}
+#cl{display:none;background:#0007}
+#cl .card{max-width:620px}
+.list{max-height:58vh;overflow:auto;margin:4px 0 10px}
+.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #ddd;padding:8px 0}
+.row .info{flex:1;min-width:0;font-size:13px;line-height:1.35}
+.row .info b{font-size:15px}
+.row button{padding:6px 10px}
+</style></head><body class="locked">
 <div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="war2">WhatsApp to Receiver 2</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
+<div class="bar" id="bar2"><span id="who"></span><button id="cs">Save to cloud</button><button id="co">Saved forms</button><button id="lo">Logout</button><span id="cst"></span></div>
 <div class="sheet" id="sheet">
 <div class="head"><h1 contenteditable data-k="h_t">BRESCIA AIR CARGO</h1><div contenteditable data-k="h_a">SD WORLD, VIA SAN FAUSTINO, N. 27A,<br>BRESCIA</div></div>
 <div class="hot"><span class="tag">Hotline / WhatsApp</span> <span><span contenteditable data-k="h_p1">327 084 8349</span></span><br><span><span contenteditable data-k="h_p2">351 358 5306</span></span><br><span><span contenteditable data-k="h_p3">334 191 0766</span></span></div>
@@ -65,6 +81,8 @@ th{background:#b9bcc0}
 <div><label>DATE <input type="date" data-k="date"></label><div style="margin-top:8mm">Customer Signature : <span class="line" style="display:inline-block"></span></div></div>
 </div><div lang="si" contenteditable data-k="h_th" style="text-align:center;font-weight:700;font-size:12pt;margin-top:3mm">අපේ සේවාවන් ලබා ගත් ඔබට බොහොම ස්තූතියි</div>
 </div>
+<div class="ov" id="login"><div class="card"><h2>Brescia Air Cargo - Login</h2><input id="lem" type="email" placeholder="Email" autocomplete="username"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password"><div class="err" id="lerr">Loading...</div><button id="lgo" style="width:100%">Login</button></div></div>
+<div class="ov" id="cl"><div class="card"><h2>Saved forms</h2><input id="cq" placeholder="Search: box no, name, phone, date"><div class="list" id="cls"></div><button id="clx">Close</button></div></div>
 <ul id="sug" role="listbox"></ul>
 <script>
 var L="PASTA,BISCUITS,STATIONERIES,POTATO CHIPS,CAKE,CLOTHES,SHOES,BABY FOOD,PAMPAS,BOOKS,FOOD OIL,COSMETICS,SHAMPOO,NUTS/SEEDS,CREAM,TIN FOOD,DETERGENT,SHOWER GEL,DRINKS".split(","),
@@ -132,12 +150,49 @@ document.getElementById("was").onclick=function(){wa("st")};
 document.getElementById("war").onclick=function(){wa("dt")};
 document.getElementById("war2").onclick=function(){wa("dt2")};
 document.getElementById("pr").onclick=function(){ttl();window.print()};
-document.getElementById("nw").onclick=function(){if(!confirm("Clear this form? Header text stays."))return;Object.keys(D).forEach(function(k){if(k.indexOf("h_")!=0)delete D[k]});save();location.reload()};
+document.getElementById("nw").onclick=function(){if(!confirm("Clear this form? Header text stays."))return;Object.keys(D).forEach(function(k){if(k.indexOf("h_")!=0)delete D[k]});save();try{localStorage.removeItem("bac_cloud_id")}catch(e){}location.reload()};
 function bkName(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return "cargo-backup-"+d.toISOString().slice(0,16).replace("T","_").replace(":","-")+".json"}
 document.getElementById("sb").onclick=function(){var n=bkName(),f=new File([JSON.stringify(D)],n,{type:"application/json"});
 if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).catch(function(){})}
 else{var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000)}};
 document.getElementById("lb").onclick=function(){document.getElementById("lf").click()};
-document.getElementById("lf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||typeof j!="object"||Array.isArray(j))throw 0;if(!confirm("Load this backup? Current form data will be replaced."))return;D=j;save();location.reload()}catch(x){alert("This is not a valid backup file")}};r.readAsText(f)};
+document.getElementById("lf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||typeof j!="object"||Array.isArray(j))throw 0;if(!confirm("Load this backup? Current form data will be replaced."))return;D=j;save();try{localStorage.removeItem("bac_cloud_id")}catch(e){}location.reload()}catch(x){alert("This is not a valid backup file")}};r.readAsText(f)};
 function fit(){document.getElementById("sheet").style.zoom=Math.min(1,(innerWidth-8)/794)}addEventListener("resize",fit);fit();
-</script></body></html>
+</script>
+<script>setTimeout(function(){var e=document.getElementById("lerr");if(e&&e.textContent=="Loading...")e.textContent="Online connect wenne nææ. Internet balala page eka reload karanna."},10000)</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,collection,doc,addDoc,setDoc,getDocs,deleteDoc,query,orderBy,limit,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+var app=initializeApp({apiKey:"AIzaSyA8VdgFXhZrHHgO241BGUfS1pT3NXgOU1s",authDomain:"cargo-form-34179.firebaseapp.com",projectId:"cargo-form-34179",storageBucket:"cargo-form-34179.firebasestorage.app",messagingSenderId:"334372458063",appId:"1:334372458063:web:4741d47a0da96a6db4a43a"}),
+auth=getAuth(app),db=getFirestore(app),CK="bac_cloud_id",all=[],$=function(i){return document.getElementById(i)};
+function msg(t,bad){var e=$("cst");e.textContent=t;e.style.color=bad?"#d33":""}
+function cid(){try{return localStorage.getItem(CK)}catch(e){return null}}
+onAuthStateChanged(auth,function(u){document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";$("lerr").textContent="";if(u)$("lpw").value=""});
+function login(){$("lerr").textContent="";signInWithEmailAndPassword(auth,$("lem").value.trim(),$("lpw").value).catch(function(e){$("lerr").textContent=e.code=="auth/network-request-failed"?"Internet nææ":"Email ho password waradi"})}
+$("lgo").onclick=login;$("lpw").addEventListener("keydown",function(e){if(e.key=="Enter")login()});
+$("lo").onclick=function(){signOut(auth)};
+function snap(){var o={};document.querySelectorAll("#sheet [data-k]").forEach(function(el){var k=el.dataset.k;if(k.indexOf("h_")==0)return;o[k]=el.type=="checkbox"?el.checked:el.isContentEditable?el.innerText:el.value});o.extra=Math.max(0,window.rows-19);return o}
+$("cs").onclick=function(){var d=snap(),id=cid(),m={box:d.box||"",sn:d.sn||"",dn:d.dn||"",st:d.st||"",dt:d.dt||"",date:d.date||"",wt:d.wt||"",json:JSON.stringify(d),by:auth.currentUser.email,updated:serverTimestamp()},p;
+msg("Saving...");
+if(id)p=setDoc(doc(db,"forms",id),m,{merge:true}).then(function(){return id});
+else{m.created=serverTimestamp();p=addDoc(collection(db,"forms"),m).then(function(r){return r.id})}
+p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
+function load(x){if(!confirm("Meka open karanna da? Dan thiyena form eke save nokala data ain wei."))return;var nd={},d;try{d=JSON.parse(x.d.json)}catch(e){alert("Form eka open karanna ba");return}
+Object.keys(window.D).forEach(function(k){if(k.indexOf("h_")==0)nd[k]=window.D[k]});Object.assign(nd,d);window.D=nd;window.save();try{localStorage.setItem(CK,x.id)}catch(e){}location.reload()}
+function render(){var q=$("cq").value.trim().toLowerCase(),box=$("cls");box.textContent="";var n=0;
+all.forEach(function(x){var d=x.d;if(q&&[d.box,d.sn,d.dn,d.st,d.dt,d.date].join(" ").toLowerCase().indexOf(q)<0)return;n++;
+var r=document.createElement("div");r.className="row";var i=document.createElement("div");i.className="info";
+var b=document.createElement("b");b.textContent=d.box||"(no box)";i.appendChild(b);i.appendChild(document.createElement("br"));
+i.appendChild(document.createTextNode((d.sn||"-")+" \u2192 "+(d.dn||"-")+(d.dt?" ("+d.dt+")":"")));i.appendChild(document.createElement("br"));
+var dt=(d.date||"").split("-").reverse().join("/");i.appendChild(document.createTextNode([dt,d.wt?d.wt+" kg":"",d.by||""].filter(Boolean).join(" \u00b7 ")));
+var o=document.createElement("button");o.textContent="Open";o.onclick=function(){load(x)};
+var del=document.createElement("button");del.textContent="Delete";del.onclick=function(){if(!confirm("Meka delete karanna da? "+(d.box||"")))return;deleteDoc(doc(db,"forms",x.id)).then(function(){all=all.filter(function(y){return y!==x});if(cid()==x.id)try{localStorage.removeItem(CK)}catch(e){}render()}).catch(function(e){alert("Delete wenne nææ: "+(e.code||e.message))})};
+r.appendChild(i);r.appendChild(o);r.appendChild(del);box.appendChild(r)});
+if(!n)box.textContent=all.length?"Hoyapu ekak nææ":"Save karapu form nææ"}
+$("co").onclick=function(){$("cl").style.display="flex";$("cq").value="";$("cls").textContent="Loading...";
+getDocs(query(collection(db,"forms"),orderBy("updated","desc"),limit(300))).then(function(s){all=[];s.forEach(function(d){all.push({id:d.id,d:d.data()})});render()}).catch(function(e){$("cls").textContent="Load wenne nææ: "+(e.code||e.message)})};
+$("cq").addEventListener("input",render);
+$("clx").onclick=function(){$("cl").style.display="none"};
+</script>
+</body></html>
