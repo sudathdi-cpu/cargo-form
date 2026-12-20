@@ -47,7 +47,7 @@ th{background:#b9bcc0}
 #sug{position:absolute;display:none;background:#fff;color:#000;border:1px solid #555;box-shadow:0 4px 12px #0004;min-width:60mm;z-index:5;margin:0;padding:0;list-style:none}
 #sug li{padding:6px 10px;cursor:pointer}#sug li[aria-selected=true]{background:#1a73e8;color:#fff}
 @page{size:A4;margin:0}
-@media print{.bar,#sug{display:none!important}body{background:#fff}.sheet{zoom:1!important;margin:0;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
+@media print{.bar,#sug{display:none!important}body{background:#fff}.sheet{zoom:var(--pz,1)!important;margin:0 auto;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
 </style></head><body>
 <div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="war2">WhatsApp to Receiver 2</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
 <div class="sheet" id="sheet">
@@ -118,7 +118,8 @@ if(!D.date){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
 function nm(){var b=document.querySelector('[data-k="box"]').value.trim()||"BSD",h=document.querySelector('[data-k="hd"]').checked,w=document.querySelector('[data-k="wb"]').checked,t=[];if(h)t.push("HOME DELIVERY");if(w)t.push("BRANCH");return (b+(t.length?"-"+t.join("-"):"")).replace(/[\\\/:*?"<>|]+/g,"-")}
 function ttl(){document.title=nm()}
 ["box","hd","wb"].forEach(function(k){var e=document.querySelector('[data-k="'+k+'"]');e.addEventListener("input",ttl);e.addEventListener("change",ttl)});ttl();
-addEventListener("beforeprint",function(){ttl();document.querySelectorAll("textarea[data-k]").forEach(fitText)});
+function pfit(){var s=document.getElementById("sheet");s.style.zoom=1;s.style.minHeight="0";var h=s.offsetHeight;s.style.minHeight="";fit();s.style.setProperty("--pz",Math.min(1,1108/h))}
+addEventListener("beforeprint",function(){ttl();document.querySelectorAll("textarea[data-k]").forEach(fitText);pfit()});
 document.getElementById("add").onclick=function(){addRow();D.extra=rows-19;save()};
 function wa(k){var g=function(n){var e=document.querySelector('[data-k="'+n+'"]');return e.value.trim()},t=g(k),p=t.replace(/\D/g,"");
 if(t.charAt(0)!="+"){if(p.indexOf("00")==0)p=p.slice(2);else if(p.length==10&&p.charAt(0)=="0")p="94"+p.slice(1);else if(!(p.length>=11&&/^(39|94)/.test(p)))p="39"+p}
