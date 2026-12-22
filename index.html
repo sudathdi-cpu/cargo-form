@@ -46,8 +46,19 @@ th{background:#b9bcc0}
 .foot label{display:flex;align-items:center;gap:2mm;font-weight:700;margin-bottom:3mm;white-space:nowrap}
 #sug{position:absolute;display:none;background:#fff;color:#000;border:1px solid #555;box-shadow:0 4px 12px #0004;min-width:60mm;z-index:5;margin:0;padding:0;list-style:none}
 #sug li{padding:6px 10px;cursor:pointer}#sug li[aria-selected=true]{background:#1a73e8;color:#fff}
+.sigline{display:inline-block;position:relative;width:45mm;height:6mm;border-bottom:1px dotted #000;cursor:pointer;vertical-align:bottom}
+.sigpic{position:absolute;left:0;bottom:0;width:45mm;height:12mm;object-fit:contain}
+#sgm{display:none;background:#0007}#sgm .card{max-width:760px}
+#sgc{display:block;width:100%;aspect-ratio:3/1;border:2px dashed #888;border-radius:6px;background:#fff;touch-action:none;margin-bottom:10px}
+#rpm{display:none;background:#0007}#rpm .card{max-width:420px}
+#con{position:absolute;display:none;z-index:6;background:#fff;color:#000;border:1px solid #555;box-shadow:0 4px 12px #0004;max-height:300px;overflow:auto;font-size:14px;max-width:92vw}
+#con div{padding:8px 10px;border-bottom:1px solid #ddd;cursor:pointer}
+#rep{display:none;background:#fff;color:#000;font-size:9pt}
+#rep table{table-layout:auto}#rep td,#rep th{font-size:9pt;padding:1px 3px;height:auto}#rep tr{break-inside:avoid}
+@page rp{size:A4;margin:10mm}
+@media print{#rpm,#con,.noprint{display:none!important}body.rp #rep{display:block;page:rp}body.rp .sheet,body.rp #labels{display:none!important}}
 @page{size:A4;margin:0}
-@media print{.bar,#sug,#login,#cl,#lbm{display:none!important}#labels{display:none}body.pl #labels{display:block;position:static}body.pl .sheet{display:none!important}body{background:#fff}.sheet{zoom:var(--pz,1)!important;margin:0 auto;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
+@media print{.bar,#sug,#login,#cl,#lbm,#sgm{display:none!important}#labels{display:none}body.pl #labels{display:block;position:static}body.pl .sheet{display:none!important}body{background:#fff}.sheet{zoom:var(--pz,1)!important;margin:0 auto;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
 .ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
 body:not(.locked) #login{display:none}
 body.locked .bar,body.locked .sheet{display:none}
@@ -74,7 +85,7 @@ body.locked .bar,body.locked .sheet{display:none}
 .lb .ph{font-size:12pt;font-weight:700;margin-top:1mm}
 </style></head><body class="locked">
 <div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="war2">WhatsApp to Receiver 2</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
-<div class="bar" id="bar2"><span id="who"></span><button id="cs">Save to cloud</button><button id="co">Saved forms</button><button id="lbo">Labels (stickers)</button><button id="lo">Logout</button><span id="cst"></span></div>
+<div class="bar" id="bar2"><span id="who"></span><button id="cs">Save to cloud</button><button id="co">Saved forms</button><button id="lbo">Labels (stickers)</button><button id="rpo">Report</button><button id="wss">Status to Sender</button><button id="wsr">Status to Receiver</button><button id="lo">Logout</button><span id="cst"></span></div>
 <div class="sheet" id="sheet">
 <div class="head"><h1 contenteditable data-k="h_t">BRESCIA AIR CARGO</h1><div contenteditable data-k="h_a">SD WORLD, VIA SAN FAUSTINO, N. 27A,<br>BRESCIA</div></div>
 <div class="hot"><span class="tag">Hotline / WhatsApp</span> <span><span contenteditable data-k="h_p1">327 084 8349</span></span><br><span><span contenteditable data-k="h_p2">351 358 5306</span></span><br><span><span contenteditable data-k="h_p3">334 191 0766</span></span></div>
@@ -82,12 +93,12 @@ body.locked .bar,body.locked .sheet{display:none}
 <div><h2>Sender</h2><div class="f"><b>Name :</b><input data-k="sn" spellcheck="true"></div><div class="f"><b>Document No :</b><input data-k="sd"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="sa" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="st" type="tel"></div></div>
 <div><h2><u>Deliver To</u></h2><div class="f"><b>Name :</b><input data-k="dn" spellcheck="true"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="da" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="dt" type="tel"></div><div class="f"><b>Tel. No 2 :</b><input data-k="dt2" type="tel"></div></div>
 </div>
-<div class="mid"><div><label>HOME DELIVERY <input type="checkbox" data-k="hd"></label><label>WENNAPPUWA BRANCH <input type="checkbox" data-k="wb"></label></div>Box No.<input class="box" data-k="box" value="BSD"></div>
+<div class="mid"><div><label>HOME DELIVERY <input type="checkbox" data-k="hd"></label><label>WENNAPPUWA BRANCH <input type="checkbox" data-k="wb"></label></div><label class="noprint">Status <select data-k="stat"><option>Received</option><option>Shipped</option><option>Delivered</option></select></label>Box No.<input class="box" data-k="box" value="BSD"></div>
 <table><thead><tr><th>ITEM</th><th class="q">QTY</th><th>ITEM</th><th class="q">QTY</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="tot"><span>Total Weight (Kg)</span><input data-k="wt" inputmode="decimal"></div>
 <div class="foot">
 <div><label>TAX : <input class="tax" data-k="tax"></label><div contenteditable data-k="h_sl"><b>Sri Lanka Office :</b><br>45/E, Kolinjadiya, Wennappuwa.<br><b>Tel : +94 74 098 8996 / +94 31 225 24 87</b></div></div>
-<div><label>DATE <input type="date" data-k="date"></label><div style="margin-top:8mm">Customer Signature : <span class="line" style="display:inline-block"></span></div></div>
+<div><label>DATE <input type="date" data-k="date"></label><div style="margin-top:8mm">Sender Signature : <span id="ssbox" class="sigline" role="button" tabindex="0"><img id="ssimg" class="sigpic" alt="" hidden></span></div><div style="margin-top:8mm">Customer Signature : <span id="sigbox" class="sigline" role="button" tabindex="0" title="Sign karanna tap karanna"><img id="sigimg" class="sigpic" alt="" hidden></span></div></div>
 </div><div lang="si" contenteditable data-k="h_th" style="text-align:center;font-weight:700;font-size:12pt;margin-top:3mm">අපේ සේවාවන් ලබා ගත් ඔබට බොහොම ස්තූතියි</div>
 </div>
 <div class="ov" id="login"><div class="card"><h2>Brescia Air Cargo - Login</h2><input id="lem" type="email" placeholder="Email" autocomplete="username"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password"><div class="err" id="lerr">Loading...</div><button id="lgo" style="width:100%">Login</button></div></div>
@@ -97,6 +108,13 @@ body.locked .bar,body.locked .sheet{display:none}
 <label style="display:block;margin:2px 0 8px;font-size:14px"><input id="lhd" type="checkbox" checked style="width:auto;margin:0 6px 0 0">HOME DELIVERY forms witharai</label>
 <div class="err" id="lbs" style="color:#222;white-space:pre-line;max-height:30vh;overflow:auto"></div>
 <div style="display:flex;gap:8px"><button id="lfind">Find</button><button id="lmk">Make PDF</button><button id="lbx">Close</button></div></div></div>
+<div class="ov" id="sgm"><div class="card"><h2 id="sgt">Signature</h2><canvas id="sgc" width="900" height="300"></canvas>
+<div style="display:flex;gap:8px"><button id="sgok">Save signature</button><button id="sgcl">Clear</button><button id="sgx">Cancel</button></div></div></div>
+<div class="ov" id="rpm"><div class="card"><h2>Head office report</h2>
+From<input id="r1" type="date">To<input id="r2" type="date">Box No. From<input id="r3" placeholder="BSD10">Box No. To<input id="r4" placeholder="BSD30">Home delivery (€ / kg)<input id="rh" type="number" step="0.01">Branch (€ / kg)<input id="rb" type="number" step="0.01">
+<div class="err" id="rs" style="color:#222;white-space:pre-line"></div>
+<button id="rgo">Make report</button> <button id="rpdf">PDF</button> <button id="rcsv">Excel (CSV)</button> <button id="rx">Close</button></div></div>
+<div id="con"></div><div id="rep"></div>
 <div id="labels"></div>
 <ul id="sug" role="listbox"></ul>
 <script>
@@ -172,6 +190,19 @@ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[
 else{var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},3000)}};
 document.getElementById("lb").onclick=function(){document.getElementById("lf").click()};
 document.getElementById("lf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||typeof j!="object"||Array.isArray(j))throw 0;if(!confirm("Load this backup? Current form data will be replaced."))return;D=j;save();try{localStorage.removeItem("bac_cloud_id")}catch(e){}location.reload()}catch(x){alert("This is not a valid backup file")}};r.readAsText(f)};
+(function(){var $=function(i){return document.getElementById(i)},c=$("sgc"),g=c.getContext("2d"),key="sig",down=false,ink=false;
+function show(){[["sig","sigimg"],["ssig","ssimg"]].forEach(function(x){var m=$(x[1]);if(D[x[0]]){m.src=D[x[0]];m.hidden=false}else{m.removeAttribute("src");m.hidden=true}})}
+function wipe(){g.clearRect(0,0,c.width,c.height);ink=false;down=false}
+function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+function open(k,t){key=k;$("sgt").textContent=t;wipe();$("sgm").style.display="flex";if(D[key]){var o=new Image();o.onload=function(){g.drawImage(o,0,0);ink=true};o.src=D[key]}}
+c.onpointerdown=function(e){e.preventDefault();c.setPointerCapture(e.pointerId);down=true;ink=true;g.lineWidth=5;g.lineCap=g.lineJoin="round";g.strokeStyle=g.fillStyle="#000";var p=pt(e);g.beginPath();g.arc(p[0],p[1],2.5,0,7);g.fill();g.beginPath();g.moveTo(p[0],p[1])};
+c.onpointermove=function(e){if(!down)return;var p=pt(e);g.lineTo(p[0],p[1]);g.stroke()};
+c.onpointerup=c.onpointercancel=function(){down=false};
+$("sgcl").onclick=wipe;
+$("sgok").onclick=function(){if(ink)D[key]=c.toDataURL("image/png");else delete D[key];save();show();$("sgm").style.display="none"};
+$("sgx").onclick=function(){$("sgm").style.display="none"};
+[["sigbox","sig","Customer Signature"],["ssbox","ssig","Sender Signature"]].forEach(function(x){var e=$(x[0]);e.onclick=function(){open(x[1],x[2])};e.onkeydown=function(v){if(v.key=="Enter")open(x[1],x[2])}});
+show()})();
 function fit(){document.getElementById("sheet").style.zoom=Math.min(1,(innerWidth-8)/794)}addEventListener("resize",fit);fit();
 </script>
 <script>setTimeout(function(){var e=document.getElementById("lerr");if(e&&e.textContent=="Loading...")e.textContent="Online connect wenne nææ. Internet balala page eka reload karanna."},10000)</script>
@@ -183,16 +214,17 @@ var app=initializeApp({apiKey:"AIzaSyA8VdgFXhZrHHgO241BGUfS1pT3NXgOU1s",authDoma
 auth=getAuth(app),db=getFirestore(app),CK="bac_cloud_id",all=[],$=function(i){return document.getElementById(i)};
 function msg(t,bad){var e=$("cst");e.textContent=t;e.style.color=bad?"#d33":""}
 function cid(){try{return localStorage.getItem(CK)}catch(e){return null}}
-onAuthStateChanged(auth,function(u){document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";$("lerr").textContent="";if(u)$("lpw").value=""});
+onAuthStateChanged(auth,function(u){document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";$("lerr").textContent="";if(u){$("lpw").value="";pull()}});
 function login(){$("lerr").textContent="";signInWithEmailAndPassword(auth,$("lem").value.trim(),$("lpw").value).catch(function(e){$("lerr").textContent=e.code=="auth/network-request-failed"?"Internet nææ":"Email ho password waradi"})}
 $("lgo").onclick=login;$("lpw").addEventListener("keydown",function(e){if(e.key=="Enter")login()});
 $("lo").onclick=function(){signOut(auth)};
-function snap(){var o={};document.querySelectorAll("#sheet [data-k]").forEach(function(el){var k=el.dataset.k;if(k.indexOf("h_")==0)return;o[k]=el.type=="checkbox"?el.checked:el.isContentEditable?el.innerText:el.value});o.extra=Math.max(0,window.rows-19);return o}
-$("cs").onclick=function(){var d=snap(),id=cid(),m={box:d.box||"",sn:d.sn||"",dn:d.dn||"",st:d.st||"",dt:d.dt||"",date:d.date||"",wt:d.wt||"",json:JSON.stringify(d),by:auth.currentUser.email,updated:serverTimestamp()},p;
+function snap(){var o={};document.querySelectorAll("#sheet [data-k]").forEach(function(el){var k=el.dataset.k;if(k.indexOf("h_")==0)return;o[k]=el.type=="checkbox"?el.checked:el.isContentEditable?el.innerText:el.value});o.extra=Math.max(0,window.rows-19);["sig","ssig"].forEach(function(k){if(window.D[k])o[k]=window.D[k]});return o}
+$("cs").onclick=function(){var d=snap(),id=cid(),m={box:d.box||"",sn:d.sn||"",dn:d.dn||"",st:d.st||"",dt:d.dt||"",date:d.date||"",wt:d.wt||"",json:JSON.stringify(d),by:auth.currentUser.email,stat:d.stat||"Received",updated:serverTimestamp()},p;
 msg("Saving...");
+var dup=C.some(function(x){return x.id!=id&&d.box&&d.box!="BSD"&&x.box==d.box});if(dup&&!confirm(d.box+" Box No eka kalin save wela. Ehemama save karanna da?")){msg("");return}
 if(id)p=setDoc(doc(db,"forms",id),m,{merge:true}).then(function(){return id});
 else{m.created=serverTimestamp();p=addDoc(collection(db,"forms"),m).then(function(r){return r.id})}
-p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
+p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}pull();msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
 function load(x){if(!confirm("Meka open karanna da? Dan thiyena form eke save nokala data ain wei."))return;var nd={},d;try{d=JSON.parse(x.d.json)}catch(e){alert("Form eka open karanna ba");return}
 Object.keys(window.D).forEach(function(k){if(k.indexOf("h_")==0)nd[k]=window.D[k]});Object.assign(nd,d);window.D=nd;window.save();try{localStorage.setItem(CK,x.id)}catch(e){}location.reload()}
 function render(){var q=$("cq").value.trim().toLowerCase(),box=$("cls");box.textContent="";var n=0;
@@ -200,7 +232,7 @@ all.forEach(function(x){var d=x.d;if(q&&[d.box,d.sn,d.dn,d.st,d.dt,d.date].join(
 var r=document.createElement("div");r.className="row";var i=document.createElement("div");i.className="info";
 var b=document.createElement("b");b.textContent=d.box||"(no box)";i.appendChild(b);i.appendChild(document.createElement("br"));
 i.appendChild(document.createTextNode((d.sn||"-")+" \u2192 "+(d.dn||"-")+(d.dt?" ("+d.dt+")":"")));i.appendChild(document.createElement("br"));
-var dt=(d.date||"").split("-").reverse().join("/");i.appendChild(document.createTextNode([dt,d.wt?d.wt+" kg":"",d.by||""].filter(Boolean).join(" \u00b7 ")));
+var dt=(d.date||"").split("-").reverse().join("/");i.appendChild(document.createTextNode([dt,d.wt?d.wt+" kg":"",d.stat||"",d.by||""].filter(Boolean).join(" \u00b7 ")));
 var o=document.createElement("button");o.textContent="Open";o.onclick=function(){load(x)};
 var del=document.createElement("button");del.textContent="Delete";del.onclick=function(){if(!confirm("Meka delete karanna da? "+(d.box||"")))return;deleteDoc(doc(db,"forms",x.id)).then(function(){all=all.filter(function(y){return y!==x});if(cid()==x.id)try{localStorage.removeItem(CK)}catch(e){}render()}).catch(function(e){alert("Delete wenne nææ: "+(e.code||e.message))})};
 r.appendChild(i);r.appendChild(o);r.appendChild(del);box.appendChild(r)});
@@ -235,5 +267,56 @@ $("lmk").onclick=function(){if(!LB.length){$("lbs").textContent="Mulin Find clic
 $("pr").addEventListener("pointerdown",function(){document.body.classList.remove("pl")});
 addEventListener("beforeprint",function(){if(document.body.classList.contains("pl"))document.title=LBT});
 addEventListener("afterprint",function(){document.body.classList.remove("pl");if(window.ttl)window.ttl()});
+
+var C=[],RW=[],picking=false;
+function fld(k){return document.querySelector('#sheet [data-k="'+k+'"]')}
+function put(k,v){var e=fld(k);e.value=v||"";e.dispatchEvent(new Event("input",{bubbles:true}))}
+function forms(){return getDocs(query(collection(db,"forms"),orderBy("updated","desc"))).then(function(s){var a=[];s.forEach(function(d){var x=d.data(),j={};try{j=JSON.parse(x.json)}catch(e){}a.push({id:d.id,box:x.box||"",j:j})});return a})}
+function pull(){forms().then(function(a){C=a;nextBox()}).catch(function(){msg("Customer list load wune nææ",1)})}
+function nextBox(){var e=fld("box");if(cid()||!/^\s*(BSD)?\s*$/i.test(e.value))return;var n=0,w=0;C.forEach(function(x){var m=/^\s*BSD\s*-?\s*(\d+)/i.exec(x.box);if(m&&+m[1]>n){n=+m[1];w=m[1].length}});if(n)put("box","BSD"+String(n+1).padStart(w,"0"))}
+function digits(t){return String(t||"").replace(/\D/g,"").replace(/^0+/,"")}
+var con=$("con"),stEl=fld("st");
+stEl.addEventListener("input",function(){if(picking)return;var q=digits(stEl.value),seen={},n=0;con.textContent="";con.style.display="none";if(q.length<6)return;
+C.forEach(function(x){var j=x.j,k=(j.dn+"|"+digits(j.dt)).toLowerCase();if(n>=20||digits(j.st).indexOf(q)<0||seen[k]||!(j.dn||j.dt))return;seen[k]=1;n++;
+var r=document.createElement("div");r.textContent=(j.sn||"-")+" \u2192 "+(j.dn||"-")+", "+(j.dt||"")+" "+(j.da||"").slice(0,40);
+r.onpointerdown=function(e){e.preventDefault()};r.onclick=function(){picking=true;["sn","sd","sa","st","dn","da","dt","dt2"].forEach(function(f){put(f,j[f])});picking=false;con.style.display="none"};con.appendChild(r)});
+if(!n)return;var b=stEl.getBoundingClientRect();con.style.left=Math.max(4,b.left+scrollX)+"px";con.style.top=(b.bottom+scrollY)+"px";con.style.display="block"});
+stEl.addEventListener("blur",function(){setTimeout(function(){con.style.display="none"},300)});
+function sw(k){var t=fld(k).value.trim(),p=t.replace(/\D/g,"");if(p.length<9){alert("Phone number eka hariyata type karanna");return}
+if(t.charAt(0)!="+"){if(p.indexOf("00")==0)p=p.slice(2);else if(p.length==10&&p.charAt(0)=="0")p="94"+p.slice(1);else if(!(p.length>=11&&/^(39|94)/.test(p)))p="39"+p}
+window.open("https://wa.me/"+p+"?text="+encodeURIComponent("*BRESCIA AIR CARGO*\nBox No: "+fld("box").value+"\nShipment status: *"+fld("stat").value+"*"),"_blank")}
+$("wss").onclick=function(){sw("st")};$("wsr").onclick=function(){sw("dt")};
+var rt={h:5,b:4.5};try{rt=JSON.parse(localStorage.getItem("bac_rates"))||rt}catch(e){}
+$("rpo").onclick=function(){$("rpm").style.display="flex";$("rh").value=rt.h.toFixed(2);$("rb").value=rt.b.toFixed(2);$("rs").textContent=""};
+$("rx").onclick=function(){$("rpm").style.display="none"};
+["r1","r2","r3","r4","rh","rb"].forEach(function(i){$(i).addEventListener("input",function(){RW=[];$("rs").textContent=""})});
+function dmy(d){return d.split("-").reverse().join("/")}
+$("rgo").onclick=function(){var a=$("r1").value,b=$("r2").value,h=parseFloat($("rh").value),br=parseFloat($("rb").value),st=$("rs");
+var f=$("r3").value.trim(),g=$("r4").value.trim(),p=parseBox(f),q=parseBox(g),useD=!!(a||b),useB=!!(f||g);
+if(!(useD||useB)||(useD&&(!a||!b||a>b))||(useB&&(!p||!q||p.p!=q.p))||!(h>=0)||!(br>=0)){st.textContent="Date range ekak ho Box No range ekak (From saha To), rates hariyata denna";return}
+var lo=useB?Math.min(p.n,q.n):0,hi=useB?Math.max(p.n,q.n):0;
+RL=[useD?dmy(a)+" \u2013 "+dmy(b):"",useB?"Box "+p.p+lo+" \u2013 "+p.p+hi:""].filter(Boolean).join(", ");
+RN="report-"+[useD?a+"-to-"+b:"",useB?p.p+lo+"-"+p.p+hi:""].filter(Boolean).join("-");
+rt={h:h,b:br};try{localStorage.setItem("bac_rates",JSON.stringify(rt))}catch(e){}st.textContent="Loading...";RW=[];
+forms().then(function(all){var T={h:[0,0,0],b:[0,0,0]},no=[];
+all.filter(function(x){var n=parseBox(x.box);return(!useD||(x.j.date>=a&&x.j.date<=b))&&(!useB||(n&&n.p==p.p&&n.n>=lo&&n.n<=hi))}).sort(function(x,y){return (x.j.date+x.box).localeCompare(y.j.date+y.box,undefined,{numeric:true})}).forEach(function(x){var j=x.j,t=j.hd?"h":"b",kg=parseFloat(String(j.wt||"").replace(",","."))||0,r=j.hd?h:br,am=Math.round(kg*r*100)/100;
+T[t][0]++;T[t][1]+=kg;T[t][2]+=am;if(!kg)no.push(x.box);
+RW.push([dmy(j.date),x.box,j.sn||"",j.st||"",j.dn||"",j.dt||"",j.hd?"Home":"Branch",kg.toFixed(2),r.toFixed(2),am.toFixed(2)])});
+if(!RW.length){st.textContent="Me range ekata save karapu form nææ";return}
+var sum=[["Home delivery",T.h],["Branch",T.b],["TOTAL",[T.h[0]+T.b[0],T.h[1]+T.b[1],T.h[2]+T.b[2]]]].map(function(x){return x[0]+": "+x[1][0]+" boxes, "+x[1][1].toFixed(2)+" kg, \u20ac"+x[1][2].toFixed(2)});
+st.textContent=sum.join("\n")+(no.length?"\nBara nææ: "+no.join(", "):"");
+var R=$("rep");R.textContent="";function el(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
+el("h2","BRESCIA AIR CARGO \u2013 Head office report",R);el("p",RL,R);
+var tb=el("table","",R),hd=el("tr","",el("thead","",tb)),body=el("tbody","",tb);HD.forEach(function(x){el("th",x,hd)});RW.forEach(function(w){var tr=el("tr","",body);w.forEach(function(v){el("td",v,tr)})});
+sum.forEach(function(x){el("h3",x,R)})}).catch(function(e){st.textContent="Load wenne nææ: "+(e.code||e.message)})};
+var HD=["Date","Box","Sender","Tel","Receiver","Tel","Type","Kg","\u20ac/kg","\u20ac"];
+var RL="",RN="report";
+function rname(){return RN}
+$("rpdf").onclick=function(){if(!RW.length){$("rs").textContent="Mulin Make report click karanna";return}document.body.classList.remove("pl");document.body.classList.add("rp");window.print()};
+addEventListener("beforeprint",function(){if(document.body.classList.contains("rp"))document.title=rname()});
+addEventListener("afterprint",function(){document.body.classList.remove("rp")});
+["pr","lmk"].forEach(function(i){$(i).addEventListener("pointerdown",function(){document.body.classList.remove("rp")})});
+$("rcsv").onclick=function(){if(!RW.length){$("rs").textContent="Mulin Make report click karanna";return}
+var t="\ufeff"+[HD].concat(RW).map(function(w){return w.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(",")}).join("\r\n"),u=URL.createObjectURL(new Blob([t],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download=rname()+".csv";l.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)};
 </script>
 </body></html>
