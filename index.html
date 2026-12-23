@@ -94,13 +94,13 @@ body.locked .bar,body.locked .sheet{display:none}
 <div><h2>Sender</h2><div class="f"><b>Name :</b><input data-k="sn" spellcheck="true"></div><div class="f"><b>Document No :</b><input data-k="sd"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="sa" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="st" type="tel"></div></div>
 <div><h2><u>Deliver To</u></h2><div class="f"><b>Name :</b><input data-k="dn" spellcheck="true"></div><div class="f a"><b>Address :</b><div class="tl"><i></i><i></i><i></i><textarea data-k="da" rows="3" spellcheck="true"></textarea></div></div><div class="f"><b>Tel. No :</b><input data-k="dt" type="tel"></div><div class="f"><b>Tel. No 2 :</b><input data-k="dt2" type="tel"></div></div>
 </div>
-<div class="mid"><div><label>HOME DELIVERY <input type="checkbox" data-k="hd"></label><label>WENNAPPUWA BRANCH <input type="checkbox" data-k="wb"></label></div><label class="noprint">Status <select data-k="stat"><option>Received</option><option>Shipped</option><option>Delivered</option></select></label>Box No.<input class="box" data-k="box" value="BSD"><label class="noprint">Boxes gaana <input data-k="bn" type="number" min="1" max="26" placeholder="1" style="width:16mm"></label><div id="bxl" style="font-weight:700;text-align:right"></div></div>
+<div class="mid"><div><label>HOME DELIVERY <input type="checkbox" data-k="hd"></label><label>WENNAPPUWA BRANCH <input type="checkbox" data-k="wb"></label></div><label class="noprint">Status <select data-k="stat"><option>Received</option><option>Shipped</option><option>Delivered</option></select></label>Box No.<input class="box" data-k="box" value="BSD"><label class="noprint">Boxes <input data-k="bn" type="number" min="1" max="26" placeholder="1" style="width:16mm"></label><div id="bxl" style="font-weight:700;text-align:right"></div></div>
 <table><thead><tr><th>ITEM</th><th class="q">QTY</th><th>ITEM</th><th class="q">QTY</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="tot"><span>Total Weight (Kg)</span><input data-k="wt" inputmode="decimal"></div>
 <div id="amt" class="noprint" style="text-align:right;font-weight:700;color:#1d4f91"></div>
 <div class="foot">
 <div><label>TAX : <input class="tax" data-k="tax"></label><div contenteditable data-k="h_sl"><b>Sri Lanka Office :</b><br>45/E, Kolinjadiya, Wennappuwa.<br><b>Tel : +94 74 098 8996 / +94 31 225 24 87</b></div></div>
-<div><label>DATE <input type="date" data-k="date"></label><div style="margin-top:8mm">Sender Signature : <span id="ssbox" class="sigline" role="button" tabindex="0"><img id="ssimg" class="sigpic" alt="" hidden></span></div><div style="margin-top:8mm">Customer Signature : <span id="sigbox" class="sigline" role="button" tabindex="0" title="Sign karanna tap karanna"><img id="sigimg" class="sigpic" alt="" hidden></span></div></div>
+<div><label>DATE <input type="date" data-k="date"></label><div style="margin-top:8mm">Sender Signature : <span id="ssbox" class="sigline" role="button" tabindex="0"><img id="ssimg" class="sigpic" alt="" hidden></span></div></div>
 </div><div lang="si" contenteditable data-k="h_th" style="text-align:center;font-weight:700;font-size:12pt;margin-top:3mm">අපේ සේවාවන් ලබා ගත් ඔබට බොහොම ස්තූතියි</div>
 </div>
 <div class="ov" id="login"><div class="card"><h2>Brescia Air Cargo - Login</h2><input id="lem" type="email" placeholder="Email" autocomplete="username"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password"><div class="err" id="lerr">Loading...</div><button id="lgo" style="width:100%">Login</button></div></div>
@@ -193,7 +193,7 @@ else{var u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.downl
 document.getElementById("lb").onclick=function(){document.getElementById("lf").click()};
 document.getElementById("lf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||typeof j!="object"||Array.isArray(j))throw 0;if(!confirm("Load this backup? Current form data will be replaced."))return;D=j;save();try{localStorage.removeItem("bac_cloud_id")}catch(e){}location.reload()}catch(x){alert("This is not a valid backup file")}};r.readAsText(f)};
 (function(){var $=function(i){return document.getElementById(i)},c=$("sgc"),g=c.getContext("2d"),key="sig",down=false,ink=false;
-function show(){[["sig","sigimg"],["ssig","ssimg"]].forEach(function(x){var m=$(x[1]);if(D[x[0]]){m.src=D[x[0]];m.hidden=false}else{m.removeAttribute("src");m.hidden=true}})}
+function show(){[["ssig","ssimg"]].forEach(function(x){var m=$(x[1]);if(D[x[0]]){m.src=D[x[0]];m.hidden=false}else{m.removeAttribute("src");m.hidden=true}})}
 function wipe(){g.clearRect(0,0,c.width,c.height);ink=false;down=false}
 function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
 function open(k,t){key=k;$("sgt").textContent=t;wipe();$("sgm").style.display="flex";if(D[key]){var o=new Image();o.onload=function(){g.drawImage(o,0,0);ink=true};o.src=D[key]}}
@@ -203,7 +203,7 @@ c.onpointerup=c.onpointercancel=function(){down=false};
 $("sgcl").onclick=wipe;
 $("sgok").onclick=function(){if(ink)D[key]=c.toDataURL("image/png");else delete D[key];save();show();$("sgm").style.display="none"};
 $("sgx").onclick=function(){$("sgm").style.display="none"};
-[["sigbox","sig","Customer Signature"],["ssbox","ssig","Sender Signature"]].forEach(function(x){var e=$(x[0]);e.onclick=function(){open(x[1],x[2])};e.onkeydown=function(v){if(v.key=="Enter")open(x[1],x[2])}});
+[["ssbox","ssig","Sender Signature"]].forEach(function(x){var e=$(x[0]);e.onclick=function(){open(x[1],x[2])};e.onkeydown=function(v){if(v.key=="Enter")open(x[1],x[2])}});
 show()})();
 function fit(){document.getElementById("sheet").style.zoom=Math.min(1,(innerWidth-8)/794)}addEventListener("resize",fit);fit();
 </script>
@@ -300,18 +300,18 @@ var lo=useB?Math.min(p.n,q.n):0,hi=useB?Math.max(p.n,q.n):0;
 RL=[useD?dmy(a)+" \u2013 "+dmy(b):"",useB?"Box "+p.p+lo+" \u2013 "+p.p+hi:""].filter(Boolean).join(", ");
 RN="report-"+[useD?a+"-to-"+b:"",useB?p.p+lo+"-"+p.p+hi:""].filter(Boolean).join("-");
 rt={h:h,b:br};try{localStorage.setItem("bac_rates",JSON.stringify(rt))}catch(e){}st.textContent="Loading...";RW=[];
-forms().then(function(all){var T={h:[0,0,0],b:[0,0,0]},no=[];
+forms().then(function(all){var T={h:[0,0,0,0],b:[0,0,0,0]},no=[];
 all.filter(function(x){var n=parseBox(x.box);return(!useD||(x.j.date>=a&&x.j.date<=b))&&(!useB||(n&&n.p==p.p&&n.n>=lo&&n.n<=hi))}).sort(function(x,y){return (x.j.date+x.box).localeCompare(y.j.date+y.box,undefined,{numeric:true})}).forEach(function(x){var j=x.j,t=j.hd?"h":"b",kg=parseFloat(String(j.wt||"").replace(",","."))||0,r=j.hd?h:br,am=Math.round(kg*r*100)/100;
-var nb=count(j.bn);T[t][0]+=nb;T[t][1]+=kg;T[t][2]+=am;if(!kg)no.push(x.box);
-RW.push([dmy(j.date),nb>1?x.box+"-A..."+String.fromCharCode(64+nb)+" ("+nb+")":x.box,j.sn||"",j.st||"",j.dn||"",j.dt||"",j.hd?"Home":"Branch",kg.toFixed(2),r.toFixed(2),am.toFixed(2)])});
+var nb=count(j.bn);T[t][0]+=nb;T[t][1]+=kg;T[t][2]+=am;var tx=num(j.tax);T[t][3]+=tx;if(!kg)no.push(x.box);
+RW.push([dmy(j.date),nb>1?x.box+"-A..."+String.fromCharCode(64+nb)+" ("+nb+")":x.box,j.sn||"",j.st||"",j.dn||"",j.dt||"",j.hd?"Home":"Branch",kg.toFixed(2),r.toFixed(2),am.toFixed(2),tx.toFixed(2),(am+tx).toFixed(2)])});
 if(!RW.length){st.textContent="Me range ekata save karapu form nææ";return}
-var sum=[["Home delivery",T.h],["Branch",T.b],["TOTAL",[T.h[0]+T.b[0],T.h[1]+T.b[1],T.h[2]+T.b[2]]]].map(function(x){return x[0]+": "+x[1][0]+" boxes, "+x[1][1].toFixed(2)+" kg, \u20ac"+x[1][2].toFixed(2)});
+var sum=[["Home delivery",T.h],["Branch",T.b],["TOTAL",[T.h[0]+T.b[0],T.h[1]+T.b[1],T.h[2]+T.b[2],T.h[3]+T.b[3]]]].map(function(x){return x[0]+": "+x[1][0]+" boxes, "+x[1][1].toFixed(2)+" kg, \u20ac"+x[1][2].toFixed(2)+" + Tax \u20ac"+x[1][3].toFixed(2)+" = \u20ac"+(x[1][2]+x[1][3]).toFixed(2)});
 st.textContent=sum.join("\n")+(no.length?"\nBara nææ: "+no.join(", "):"");
 var R=$("rep");R.textContent="";function el(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
 el("h2","BRESCIA AIR CARGO \u2013 Head office report",R);el("p",RL,R);
 var tb=el("table","",R),hd=el("tr","",el("thead","",tb)),body=el("tbody","",tb);HD.forEach(function(x){el("th",x,hd)});RW.forEach(function(w){var tr=el("tr","",body);w.forEach(function(v){el("td",v,tr)})});
 sum.forEach(function(x){el("h3",x,R)})}).catch(function(e){st.textContent="Load wenne nææ: "+(e.code||e.message)})};
-var HD=["Date","Box","Sender","Tel","Receiver","Tel","Type","Kg","\u20ac/kg","\u20ac"];
+var HD=["Date","Box","Sender","Tel","Receiver","Tel","Type","Kg","\u20ac/kg","\u20ac","Tax \u20ac","Total \u20ac"];
 var RL="",RN="report";
 function rname(){return RN}
 $("rpdf").onclick=function(){if(!RW.length){$("rs").textContent="Mulin Make report click karanna";return}document.body.classList.remove("pl");document.body.classList.add("rp");window.print()};
@@ -321,10 +321,11 @@ addEventListener("afterprint",function(){document.body.classList.remove("rp")});
 $("rcsv").onclick=function(){if(!RW.length){$("rs").textContent="Mulin Make report click karanna";return}
 var t="\ufeff"+[HD].concat(RW).map(function(w){return w.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(",")}).join("\r\n"),u=URL.createObjectURL(new Blob([t],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download=rname()+".csv";l.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)};
 
+function num(v){return parseFloat(String(v||"").replace(/[^0-9.,]/g,"").replace(",","."))||0}
 function count(v){return Math.min(26,Math.max(1,parseInt(v,10)||1))}
 function boxes(b,v){var n=count(v),a=[];if(n==1)return[b];for(var i=0;i<n;i++)a.push(b+"-"+String.fromCharCode(65+i));return a}
-setInterval(function(){var kg=parseFloat(fld("wt").value.replace(",","."))||0,h=fld("hd").checked,r=h?rt.h:rt.b,n=count(fld("bn").value),
-m=kg>0?(h?"Home delivery":"Branch")+": "+kg+" kg \u00d7 \u20ac"+r.toFixed(2)+" = \u20ac"+(Math.round(kg*r*100)/100).toFixed(2):"",
+setInterval(function(){var tx=num(fld("tax").value),kg=num(fld("wt").value),h=fld("hd").checked,r=h?rt.h:rt.b,n=count(fld("bn").value),
+m=kg>0?(h?"Home delivery":"Branch")+": "+kg+" kg \u00d7 \u20ac"+r.toFixed(2)+" = \u20ac"+(Math.round(kg*r*100)/100).toFixed(2)+(tx?" + Tax \u20ac"+tx.toFixed(2)+" = Total \u20ac"+((Math.round(kg*r*100)+Math.round(tx*100))/100).toFixed(2):""):(tx?"Tax: \u20ac"+tx.toFixed(2):""),
 l=n>1?boxes(fld("box").value.trim(),n).join(", "):"";
 if($("amt").textContent!=m)$("amt").textContent=m;if($("bxl").textContent!=l)$("bxl").textContent=l},400);
 </script>
