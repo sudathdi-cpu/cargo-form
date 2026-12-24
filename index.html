@@ -232,6 +232,7 @@ p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}pull();$("rem").styl
 function load(x){if(!confirm("Meka open karanna da? Dan thiyena form eke save nokala data ain wei."))return;var nd={},d;try{d=JSON.parse(x.d.json)}catch(e){alert("Form eka open karanna ba");return}
 Object.keys(window.D).forEach(function(k){if(k.indexOf("h_")==0)nd[k]=window.D[k]});Object.assign(nd,d);window.D=nd;window.save();try{localStorage.setItem(CK,x.id)}catch(e){}location.reload()}
 function render(){var q=$("cq").value.trim().toLowerCase(),box=$("cls");box.textContent="";var n=0;
+all.sort(function(x,y){var m=parseBox(x.d.box),k=parseBox(y.d.box);return((k?k.n:-1)-(m?m.n:-1))||String(y.d.box).localeCompare(String(x.d.box),undefined,{numeric:true})});
 all.forEach(function(x){var d=x.d;if(q&&[d.box,d.sn,d.dn,d.st,d.dt,d.date].join(" ").toLowerCase().indexOf(q)<0&&!phoneHit(d,q))return;n++;
 var r=document.createElement("div");r.className="row";var i=document.createElement("div");i.className="info";
 var b=document.createElement("b");b.textContent=d.box||"(no box)";i.appendChild(b);i.appendChild(document.createElement("br"));
