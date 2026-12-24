@@ -84,6 +84,7 @@ body.locked .bar,body.locked .sheet{display:none}
 .lb .nm{font-size:13pt;font-weight:700;margin-top:1.5mm;line-height:1.15;max-height:12mm;overflow:hidden}
 .lb .ad{font-size:11pt;white-space:pre-wrap;line-height:1.25;margin-top:1mm;overflow:hidden;height:21mm}
 .lb .ph{font-size:12pt;font-weight:700;margin-top:1mm}
+#cs,#sgok{background:#1b7f3b;color:#fff;border:1px solid #0003;border-radius:6px}#pr,#lmk,#rpdf{background:#1d4f91;color:#fff;border:1px solid #0003;border-radius:6px}#was,#war,#war2,#wss,#wsr{background:#25d366;color:#053b1c;border:1px solid #0003;border-radius:6px}#nw{background:#c62828;color:#fff;border:1px solid #0003;border-radius:6px}button.del{background:#c62828;color:#fff;border:1px solid #0003;border-radius:6px}
 </style></head><body class="locked">
 <div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="war2">WhatsApp to Receiver 2</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
 <div class="bar" id="bar2"><span id="who"></span><button id="cs">Save to cloud</button><button id="co">Saved forms</button><button id="lbo">Labels (stickers)</button><button id="rpo">Report</button><button id="wss">Status to Sender</button><button id="wsr">Status to Receiver</button><button id="lo">Logout</button><span id="cst"></span></div>
@@ -329,4 +330,5 @@ m=kg>0?(h?"Home delivery":"Branch")+": "+kg+" kg \u00d7 \u20ac"+r.toFixed(2)+" =
 l=n>1?boxes(fld("box").value.trim(),n).join(", "):"";
 if($("amt").textContent!=m)$("amt").textContent=m;if($("bxl").textContent!=l)$("bxl").textContent=l},400);
 </script>
+<script>new MutationObserver(function(){document.querySelectorAll("button").forEach(function(b){if(/delete/i.test(b.textContent))b.classList.add("del")})}).observe(document.body,{childList:true,subtree:true})</script>
 </body></html>
