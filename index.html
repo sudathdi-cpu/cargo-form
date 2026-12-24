@@ -98,6 +98,7 @@ body.locked .bar,body.locked .sheet{display:none}
 <div class="mid"><div><label>HOME DELIVERY <input type="checkbox" data-k="hd"></label><label>WENNAPPUWA BRANCH <input type="checkbox" data-k="wb"></label></div><label class="noprint">Status <select data-k="stat"><option>Received</option><option>Shipped</option><option>Delivered</option></select></label>Box No.<input class="box" data-k="box" value="BSD"><label class="noprint">Boxes <input data-k="bn" type="number" min="1" max="26" placeholder="1" style="width:16mm"></label><div id="bxl" style="font-weight:700;text-align:right"></div></div>
 <table><thead><tr><th>ITEM</th><th class="q">QTY</th><th>ITEM</th><th class="q">QTY</th></tr></thead><tbody id="tb"></tbody></table>
 <div class="tot"><span>Total Weight (Kg)</span><input data-k="wt" inputmode="decimal"></div>
+<div id="rem" class="noprint" style="display:none;font-weight:700;color:#c62828;text-align:right">මතක් කරලා ‘Save to cloud’ බොත්තම ඔබන්න</div>
 <div id="amt" class="noprint" style="text-align:right;font-weight:700;color:#1d4f91"></div>
 <div class="foot">
 <div><label>TAX : <input class="tax" data-k="tax"></label><div contenteditable data-k="h_sl"><b>Sri Lanka Office :</b><br>45/E, Kolinjadiya, Wennappuwa.<br><b>Tel : +94 74 098 8996 / +94 31 225 24 87</b></div></div>
@@ -105,7 +106,7 @@ body.locked .bar,body.locked .sheet{display:none}
 </div><div lang="si" contenteditable data-k="h_th" style="text-align:center;font-weight:700;font-size:12pt;margin-top:3mm">අපේ සේවාවන් ලබා ගත් ඔබට බොහොම ස්තූතියි</div>
 </div>
 <div class="ov" id="login"><div class="card"><h2>Brescia Air Cargo - Login</h2><input id="lem" type="email" placeholder="Email" autocomplete="username"><input id="lpw" type="password" placeholder="Password" autocomplete="current-password"><div class="err" id="lerr">Loading...</div><button id="lgo" style="width:100%">Login</button></div></div>
-<div class="ov" id="cl"><div class="card"><h2>Saved forms</h2><input id="cq" placeholder="Search: box no, name, phone, date"><div class="list" id="cls"></div><button id="clx">Close</button></div></div>
+<div class="ov" id="cl"><div class="card"><h2>Saved forms</h2><input id="cq" placeholder="Search: phone number, box no, name, date"><div class="list" id="cls"></div><button id="clx">Close</button></div></div>
 <div class="ov" id="lbm"><div class="card"><h2>Home delivery labels (PDF)</h2>
 <div style="display:flex;gap:8px"><input id="bf" placeholder="From (BSD10)"><input id="bt" placeholder="To (BSD30)"></div>
 <label style="display:block;margin:2px 0 8px;font-size:14px"><input id="lhd" type="checkbox" checked style="width:auto;margin:0 6px 0 0">HOME DELIVERY forms witharai</label>
@@ -217,21 +218,21 @@ var app=initializeApp({apiKey:"AIzaSyA8VdgFXhZrHHgO241BGUfS1pT3NXgOU1s",authDoma
 auth=getAuth(app),db=getFirestore(app),CK="bac_cloud_id",all=[],$=function(i){return document.getElementById(i)};
 function msg(t,bad){var e=$("cst");e.textContent=t;e.style.color=bad?"#d33":""}
 function cid(){try{return localStorage.getItem(CK)}catch(e){return null}}
-onAuthStateChanged(auth,function(u){document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";$("lerr").textContent="";if(u){$("lpw").value="";pull()}});
+onAuthStateChanged(auth,function(u){document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";$("lerr").textContent="";if(u){$("lpw").value="";pull();getRates()}});
 function login(){$("lerr").textContent="";signInWithEmailAndPassword(auth,$("lem").value.trim(),$("lpw").value).catch(function(e){$("lerr").textContent=e.code=="auth/network-request-failed"?"Internet nææ":"Email ho password waradi"})}
 $("lgo").onclick=login;$("lpw").addEventListener("keydown",function(e){if(e.key=="Enter")login()});
 $("lo").onclick=function(){signOut(auth)};
-function snap(){var o={};document.querySelectorAll("#sheet [data-k]").forEach(function(el){var k=el.dataset.k;if(k.indexOf("h_")==0)return;o[k]=el.type=="checkbox"?el.checked:el.isContentEditable?el.innerText:el.value});o.extra=Math.max(0,window.rows-19);["sig","ssig"].forEach(function(k){if(window.D[k])o[k]=window.D[k]});return o}
+function snap(){var o={};document.querySelectorAll("#sheet [data-k]").forEach(function(el){var k=el.dataset.k;if(k.indexOf("h_")==0)return;o[k]=el.type=="checkbox"?el.checked:el.isContentEditable?el.innerText:el.value});o.extra=Math.max(0,window.rows-19);["dt","dt2"].forEach(function(k){if(o[k]=="0094")o[k]=""});["sig","ssig"].forEach(function(k){if(window.D[k])o[k]=window.D[k]});return o}
 $("cs").onclick=function(){var d=snap(),id=cid(),m={box:d.box||"",sn:d.sn||"",dn:d.dn||"",st:d.st||"",dt:d.dt||"",date:d.date||"",wt:d.wt||"",json:JSON.stringify(d),by:auth.currentUser.email,stat:d.stat||"Received",updated:serverTimestamp()},p;
 msg("Saving...");
 var dup=C.some(function(x){return x.id!=id&&d.box&&d.box!="BSD"&&x.box==d.box});if(dup&&!confirm(d.box+" Box No eka kalin save wela. Ehemama save karanna da?")){msg("");return}
 if(id)p=setDoc(doc(db,"forms",id),m,{merge:true}).then(function(){return id});
 else{m.created=serverTimestamp();p=addDoc(collection(db,"forms"),m).then(function(r){return r.id})}
-p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}pull();msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
+p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}pull();$("rem").style.display="none";msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
 function load(x){if(!confirm("Meka open karanna da? Dan thiyena form eke save nokala data ain wei."))return;var nd={},d;try{d=JSON.parse(x.d.json)}catch(e){alert("Form eka open karanna ba");return}
 Object.keys(window.D).forEach(function(k){if(k.indexOf("h_")==0)nd[k]=window.D[k]});Object.assign(nd,d);window.D=nd;window.save();try{localStorage.setItem(CK,x.id)}catch(e){}location.reload()}
 function render(){var q=$("cq").value.trim().toLowerCase(),box=$("cls");box.textContent="";var n=0;
-all.forEach(function(x){var d=x.d;if(q&&[d.box,d.sn,d.dn,d.st,d.dt,d.date].join(" ").toLowerCase().indexOf(q)<0)return;n++;
+all.forEach(function(x){var d=x.d;if(q&&[d.box,d.sn,d.dn,d.st,d.dt,d.date].join(" ").toLowerCase().indexOf(q)<0&&!phoneHit(d,q))return;n++;
 var r=document.createElement("div");r.className="row";var i=document.createElement("div");i.className="info";
 var b=document.createElement("b");b.textContent=d.box||"(no box)";i.appendChild(b);i.appendChild(document.createElement("br"));
 i.appendChild(document.createTextNode((d.sn||"-")+" \u2192 "+(d.dn||"-")+(d.dt?" ("+d.dt+")":"")));i.appendChild(document.createElement("br"));
@@ -241,7 +242,7 @@ var del=document.createElement("button");del.textContent="Delete";del.onclick=fu
 r.appendChild(i);r.appendChild(o);r.appendChild(del);box.appendChild(r)});
 if(!n)box.textContent=all.length?"Hoyapu ekak nææ":"Save karapu form nææ"}
 $("co").onclick=function(){$("cl").style.display="flex";$("cq").value="";$("cls").textContent="Loading...";
-getDocs(query(collection(db,"forms"),orderBy("updated","desc"),limit(300))).then(function(s){all=[];s.forEach(function(d){all.push({id:d.id,d:d.data()})});render()}).catch(function(e){$("cls").textContent="Load wenne nææ: "+(e.code||e.message)})};
+getDocs(query(collection(db,"forms"),orderBy("updated","desc"))).then(function(s){all=[];s.forEach(function(d){all.push({id:d.id,d:d.data()})});render()}).catch(function(e){$("cls").textContent="Load wenne nææ: "+(e.code||e.message)})};
 $("cq").addEventListener("input",render);
 $("clx").onclick=function(){$("cl").style.display="none"};
 var LB=[],LBT="LABELS";
@@ -290,7 +291,7 @@ if(t.charAt(0)!="+"){if(p.indexOf("00")==0)p=p.slice(2);else if(p.length==10&&p.
 window.open("https://wa.me/"+p+"?text="+encodeURIComponent("*BRESCIA AIR CARGO*\nBox No: "+fld("box").value+(count(fld("bn").value)>1?" ("+boxes(fld("box").value,fld("bn").value).join(", ")+")":"")+"\nShipment status: *"+fld("stat").value+"*"),"_blank")}
 $("wss").onclick=function(){sw("st")};$("wsr").onclick=function(){sw("dt")};
 var rt={h:5,b:4.5};try{rt=JSON.parse(localStorage.getItem("bac_rates"))||rt}catch(e){}
-$("rpo").onclick=function(){$("rpm").style.display="flex";$("rh").value=rt.h.toFixed(2);$("rb").value=rt.b.toFixed(2);$("rs").textContent=""};
+$("rpo").onclick=function(){$("rpm").style.display="flex";getRates(true);$("rh").value=rt.h.toFixed(2);$("rb").value=rt.b.toFixed(2);$("rs").textContent=""};
 $("rx").onclick=function(){$("rpm").style.display="none"};
 ["r1","r2","r3","r4","rh","rb"].forEach(function(i){$(i).addEventListener("input",function(){RW=[];$("rs").textContent=""})});
 function dmy(d){return d.split("-").reverse().join("/")}
@@ -300,7 +301,7 @@ if(!(useD||useB)||(useD&&(!a||!b||a>b))||(useB&&(!p||!q||p.p!=q.p))||!(h>=0)||!(
 var lo=useB?Math.min(p.n,q.n):0,hi=useB?Math.max(p.n,q.n):0;
 RL=[useD?dmy(a)+" \u2013 "+dmy(b):"",useB?"Box "+p.p+lo+" \u2013 "+p.p+hi:""].filter(Boolean).join(", ");
 RN="report-"+[useD?a+"-to-"+b:"",useB?p.p+lo+"-"+p.p+hi:""].filter(Boolean).join("-");
-rt={h:h,b:br};try{localStorage.setItem("bac_rates",JSON.stringify(rt))}catch(e){}st.textContent="Loading...";RW=[];
+rt={h:h,b:br};saveRates();st.textContent="Loading...";RW=[];
 forms().then(function(all){var T={h:[0,0,0,0],b:[0,0,0,0]},no=[];
 all.filter(function(x){var n=parseBox(x.box);return(!useD||(x.j.date>=a&&x.j.date<=b))&&(!useB||(n&&n.p==p.p&&n.n>=lo&&n.n<=hi))}).sort(function(x,y){return (x.j.date+x.box).localeCompare(y.j.date+y.box,undefined,{numeric:true})}).forEach(function(x){var j=x.j,t=j.hd?"h":"b",kg=parseFloat(String(j.wt||"").replace(",","."))||0,r=j.hd?h:br,am=Math.round(kg*r*100)/100;
 var nb=count(j.bn);T[t][0]+=nb;T[t][1]+=kg;T[t][2]+=am;var tx=num(j.tax);T[t][3]+=tx;if(!kg)no.push(x.box);
@@ -329,6 +330,13 @@ setInterval(function(){var tx=num(fld("tax").value),kg=num(fld("wt").value),h=fl
 m=kg>0?(h?"Home delivery":"Branch")+": "+kg+" kg \u00d7 \u20ac"+r.toFixed(2)+" = \u20ac"+(Math.round(kg*r*100)/100).toFixed(2)+(tx?" + Tax \u20ac"+tx.toFixed(2)+" = Total \u20ac"+((Math.round(kg*r*100)+Math.round(tx*100))/100).toFixed(2):""):(tx?"Tax: \u20ac"+tx.toFixed(2):""),
 l=n>1?boxes(fld("box").value.trim(),n).join(", "):"";
 if($("amt").textContent!=m)$("amt").textContent=m;if($("bxl").textContent!=l)$("bxl").textContent=l},400);
+
+function phoneHit(d,q){var n=q.replace(/\D/g,"").replace(/^0+/,""),j={};if(n.length<4||/[a-z]/.test(q))return false;try{j=JSON.parse(d.json)}catch(e){}return[d.st,d.dt,j.dt2].some(function(v){return String(v||"").replace(/\D/g,"").indexOf(n)>=0})}
+function saveRates(){try{localStorage.setItem("bac_rates",JSON.stringify(rt))}catch(e){}setDoc(doc(db,"forms","_rates"),{h:rt.h,b:rt.b}).catch(function(e){alert("Rates cloud ekata save wune nææ: "+(e.code||e.message))})}
+function getRates(fill){getDocs(collection(db,"forms")).then(function(s){s.forEach(function(d){var x=d.data();if(d.id=="_rates"&&x.h>=0&&x.b>=0){rt={h:+x.h,b:+x.b};try{localStorage.setItem("bac_rates",JSON.stringify(rt))}catch(e){}if(fill){$("rh").value=rt.h.toFixed(2);$("rb").value=rt.b.toFixed(2)}}})}).catch(function(){})}
+document.getElementById("sheet").addEventListener("input",function(e){var t=e.target,v=t.value;if(!(t.tagName=="TEXTAREA"||(t.tagName=="INPUT"&&(t.type=="text"||t.type=="tel"))))return;var u=v.toUpperCase();if(/^dt2?$/.test(t.dataset.k))u=u.replace(/^0094\s*(\+|00)/,"$1").replace(/^0094\s*0/,"0094");if(u!==v){var a=t.selectionStart-(v.length-u.length);t.value=u;t.setSelectionRange(a,a)}},true);
+fld("wt").addEventListener("input",function(){$("rem").style.display=this.value.trim()?"block":"none"});
+setInterval(function(){["dt","dt2"].forEach(function(k){var e=fld(k);if(!e.value&&document.activeElement!==e)put(k,"0094")})},500);
 </script>
 <script>new MutationObserver(function(){document.querySelectorAll("button").forEach(function(b){if(/delete/i.test(b.textContent))b.classList.add("del")})}).observe(document.body,{childList:true,subtree:true})</script>
 </body></html>
