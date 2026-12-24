@@ -303,7 +303,7 @@ RL=[useD?dmy(a)+" \u2013 "+dmy(b):"",useB?"Box "+p.p+lo+" \u2013 "+p.p+hi:""].fi
 RN="report-"+[useD?a+"-to-"+b:"",useB?p.p+lo+"-"+p.p+hi:""].filter(Boolean).join("-");
 rt={h:h,b:br};saveRates();st.textContent="Loading...";RW=[];
 forms().then(function(all){var T={h:[0,0,0,0],b:[0,0,0,0]},no=[];
-all.filter(function(x){var n=parseBox(x.box);return(!useD||(x.j.date>=a&&x.j.date<=b))&&(!useB||(n&&n.p==p.p&&n.n>=lo&&n.n<=hi))}).sort(function(x,y){return (x.j.date+x.box).localeCompare(y.j.date+y.box,undefined,{numeric:true})}).forEach(function(x){var j=x.j,t=j.hd?"h":"b",kg=parseFloat(String(j.wt||"").replace(",","."))||0,r=j.hd?h:br,am=Math.round(kg*r*100)/100;
+all.filter(function(x){var n=parseBox(x.box);return(!useD||(x.j.date>=a&&x.j.date<=b))&&(!useB||(n&&n.p==p.p&&n.n>=lo&&n.n<=hi))}).sort(function(x,y){var m=parseBox(x.box),k=parseBox(y.box);return((k?k.n:-1)-(m?m.n:-1))||String(y.box).localeCompare(String(x.box),undefined,{numeric:true})}).forEach(function(x){var j=x.j,t=j.hd?"h":"b",kg=parseFloat(String(j.wt||"").replace(",","."))||0,r=j.hd?h:br,am=Math.round(kg*r*100)/100;
 var nb=count(j.bn);T[t][0]+=nb;T[t][1]+=kg;T[t][2]+=am;var tx=num(j.tax);T[t][3]+=tx;if(!kg)no.push(x.box);
 RW.push([dmy(j.date),nb>1?x.box+"-A..."+String.fromCharCode(64+nb)+" ("+nb+")":x.box,j.sn||"",j.st||"",j.dn||"",j.dt||"",j.hd?"Home":"Branch",kg.toFixed(2),r.toFixed(2),am.toFixed(2),tx.toFixed(2),(am+tx).toFixed(2)])});
 if(!RW.length){st.textContent="Me range ekata save karapu form nææ";return}
