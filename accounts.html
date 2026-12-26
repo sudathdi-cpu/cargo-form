@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brescia Air Cargo - Accounts</title>
+<style>
+:root{--bg:#e8ebef;--fg:#111;--cd:#fff;--bd:#bbb;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1c2026;--fg:#eee;--cd:#272c34;--bd:#555}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,sans-serif;font-size:15px}
+body.locked #app{display:none}body:not(.locked) #login{display:none}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#1d4f91;color:#fff}
+header b{flex:1}
+section{background:var(--cd);margin:12px auto;max-width:900px;border-radius:10px;padding:14px;box-shadow:0 2px 8px #0002}
+h3{margin:0 0 10px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+label{display:flex;flex-direction:column;font-size:13px;gap:3px}
+input,select,button{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg)}
+button{cursor:pointer;font-weight:700}
+#sv,#go{background:#1b7f3b;color:#fff;border:0}#lgo{background:#1d4f91;color:#fff;border:0;width:100%}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#st{font-size:13px}
+.ov{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.card{background:var(--cd);padding:18px;border-radius:10px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px}
+.err{color:#c00;font-size:13px;min-height:16px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.bx{border:1px solid var(--bd);border-radius:8px;padding:8px;text-align:center}
+.bx small{display:block;opacity:.7}.bx b{font-size:20px}
+.pos b{color:#1b9a45}.neg b{color:#d33}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:14px}
+th,td{border-bottom:1px solid var(--bd);padding:5px 4px;text-align:left}
+td.n,th.n{text-align:right}
+.bar{height:8px;background:#1d4f91;border-radius:4px}
+.del{background:#c62828;color:#fff;border:0;padding:3px 8px}
+h4{margin:12px 0 2px}
+</style></head><body class="locked">
+<div class="ov" id="login"><div class="card"><h3>Accounts - Login</h3>
+<input id="lem" type="email" placeholder="Email"><input id="lpw" type="password" placeholder="Password">
+<div class="err" id="lerr"></div><button id="lgo">Login</button></div></div>
+
+<div id="app">
+<header><b>BRESCIA AIR CARGO - Accounts</b><span id="who"></span><button id="lo">Logout</button></header>
+
+<section><h3>Aluth entry ekak</h3>
+<div class="g">
+<label>Date<input type="date" id="dt"></label>
+<label>Type<select id="ty"><option value="in">Income (labaya)</option><option value="out">Expense (viyadam)</option></select></label>
+<label>Category<input id="ct" list="li" autocomplete="off" placeholder="WESTERN UNION..."></label>
+<label id="kgl">Kg<input id="kg" type="number" step="0.01" inputmode="decimal"></label>
+<label id="rtl">€ per kg<input id="rt" type="number" step="0.01" value="1.00"></label>
+<label>Amount €<input id="am" type="number" step="0.01" inputmode="decimal"></label>
+<label>Note<input id="nt"></label>
+</div>
+<div class="btns"><button id="fk">Forms walin kg ganna</button><button id="sv">Save</button><span id="st"></span></div>
+<datalist id="li"></datalist><datalist id="le"></datalist>
+</section>
+
+<section><h3>Report</h3>
+<div class="btns"><button data-p="day">Today</button><button data-p="week">This week</button><button data-p="month">This month</button><button data-p="last">Last month</button></div>
+<div class="g"><label>From<input type="date" id="a"></label><label>To<input type="date" id="b"></label></div>
+<div class="btns"><button id="go">Show</button><button id="csv">Excel (CSV)</button></div>
+<div class="sum" id="sum"></div><div id="cat"></div><div id="day"></div><div id="ent"></div>
+</section>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,collection,addDoc,getDocs,deleteDoc,doc,query,where,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+var app=initializeApp({apiKey:"AIzaSyA8VdgFXhZrHHgO241BGUfS1pT3NXgOU1s",authDomain:"cargo-form-34179.firebaseapp.com",projectId:"cargo-form-34179",storageBucket:"cargo-form-34179.firebasestorage.app",messagingSenderId:"334372458063",appId:"1:334372458063:web:4741d47a0da96a6db4a43a"}),
+auth=getAuth(app),db=getFirestore(app),$=function(i){return document.getElementById(i)},ALL=[];
+var INC=["AIR CARGO","WESTERN UNION","MONEYGRAM","MONDIAL","RIA","NEC","DOCUMENT SERVICE","VENT SERVICE","OTHER INCOME"],
+EXP=["SHOP RENT","LIGHT BILL","INTERNET BILL","A4 SHEETS","PRINTER TONER","TRANSPORT","SALARY","PHONE","OTHER EXPENSE"];
+function fill(id,a){a.forEach(function(x){var o=document.createElement("option");o.value=x;$(id).appendChild(o)})}fill("li",INC);fill("le",EXP);
+function el(t,x,p,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;if(p)p.appendChild(e);return e}
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function fmt(n){return"€"+n.toFixed(2)}
+function dmy(d){return String(d).split("-").reverse().join("/")}
+function msg(t,bad){$("st").textContent=t;$("st").style.color=bad?"#d33":""}
+
+onAuthStateChanged(auth,function(u){document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";if(u){$("lpw").value="";$("dt").value=iso(new Date());sync();range("month")}});
+function login(){$("lerr").textContent="";signInWithEmailAndPassword(auth,$("lem").value.trim(),$("lpw").value).catch(function(){$("lerr").textContent="Email ho password waradi"})}
+$("lgo").onclick=login;$("lpw").addEventListener("keydown",function(e){if(e.key=="Enter")login()});
+$("lo").onclick=function(){signOut(auth)};
+
+function sync(){var cargo=$("ty").value=="in"&&/CARGO/i.test($("ct").value);
+$("kgl").style.display=$("rtl").style.display=$("fk").style.display=cargo?"":"none";
+$("ct").setAttribute("list",$("ty").value=="in"?"li":"le")}
+$("ty").onchange=function(){$("ct").value="";sync()};
+$("ct").addEventListener("input",sync);
+function calc(){var k=parseFloat($("kg").value),r=parseFloat($("rt").value);if(k>0&&r>=0)$("am").value=(Math.round(k*r*100)/100).toFixed(2)}
+$("kg").addEventListener("input",calc);$("rt").addEventListener("input",calc);
+
+$("fk").onclick=async function(){var d=$("dt").value;msg("Loading...");
+try{var s=await getDocs(query(collection(db,"forms"),where("date","==",d))),t=0,n=0;
+s.forEach(function(x){var w=parseFloat(String(x.data().wt||"").replace(",","."))||0;if(w){t+=w;n++}});
+$("kg").value=t.toFixed(2);calc();msg(n+" forms, "+t.toFixed(2)+" kg")}catch(e){msg("Load wenne nææ: "+(e.code||e.message),1)}};
+
+$("sv").onclick=async function(){var t=$("ty").value,c=$("ct").value.trim().toUpperCase(),a=parseFloat($("am").value),k=parseFloat($("kg").value)||0;
+if(!$("dt").value||!c||isNaN(a)||a<0){msg("Date, Category saha Amount hariyata denna",1);return}
+try{await addDoc(collection(db,"accounts"),{date:$("dt").value,type:t,cat:c,amt:Math.round(a*100)/100,kg:t=="in"&&/CARGO/i.test(c)?k:0,note:$("nt").value.trim(),by:auth.currentUser.email,created:serverTimestamp()});
+$("am").value="";$("kg").value="";$("nt").value="";msg("Saved \u2713");
+var d=$("dt").value;if(d<$("a").value||d>$("b").value){$("a").value=$("b").value=d}load()}
+catch(e){msg("Save wenne nææ: "+(e.code||e.message),1)}};
+
+function range(k){var n=new Date(),a,b;
+if(k=="day")a=b=n;
+else if(k=="week"){a=new Date(n);a.setDate(n.getDate()-(n.getDay()+6)%7);b=new Date(a);b.setDate(a.getDate()+6)}
+else if(k=="month"){a=new Date(n.getFullYear(),n.getMonth(),1);b=new Date(n.getFullYear(),n.getMonth()+1,0)}
+else{a=new Date(n.getFullYear(),n.getMonth()-1,1);b=new Date(n.getFullYear(),n.getMonth(),0)}
+$("a").value=iso(a);$("b").value=iso(b);load()}
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){range(b.dataset.p)}});
+$("go").onclick=load;
+
+async function load(){var a=$("a").value,b=$("b").value;if(!a||!b||a>b)return;
+try{var s=await getDocs(query(collection(db,"accounts"),where("date",">=",a),where("date","<=",b)));
+ALL=[];s.forEach(function(d){var x=d.data();x.id=d.id;ALL.push(x)});ALL.sort(function(x,y){return y.date.localeCompare(x.date)});render()}
+catch(e){$("sum").textContent="Load wenne nææ: "+(e.code||e.message)}}
+
+function box(p,l,v,c){var d=el("div","",p,"bx "+(c||""));el("small",l,d);el("b",v,d)}
+function render(){var inc=0,exp=0,kg=0,C={in:{},out:{}},D={};
+ALL.forEach(function(e){var v=e.amt||0;if(e.type=="in"){inc+=v;kg+=e.kg||0}else exp+=v;C[e.type][e.cat]=(C[e.type][e.cat]||0)+v;var d=D[e.date]||(D[e.date]={in:0,out:0});d[e.type]+=v});
+var net=inc-exp,S=$("sum");S.textContent="";
+box(S,"Income",fmt(inc));box(S,"Expense",fmt(exp));box(S,"NET PROFIT",fmt(net),net<0?"neg":"pos");box(S,"Cargo kg",kg.toFixed(2)+" kg");
+var CT=$("cat");CT.textContent="";
+[["in","Income by category",inc],["out","Expense by category",exp]].forEach(function(z){el("h4",z[1],CT);var t=el("table","",CT),m=C[z[0]],ks=Object.keys(m).sort(function(x,y){return m[y]-m[x]});
+if(!ks.length){el("div","-",CT);return}
+ks.forEach(function(k){var r=el("tr","",t);el("td",k,r);el("td",fmt(m[k]),r,"n");var c=el("td","",r);c.style.width="30%";var b=el("div","",c,"bar");b.style.width=(z[2]?Math.round(m[k]/z[2]*100):0)+"%"})});
+var DY=$("day");DY.textContent="";el("h4","Daily profit",DY);var t=el("table","",DY),h=el("tr","",t);["Date","Income","Expense","Profit"].forEach(function(x,i){el("th",x,h,i?"n":"")});
+Object.keys(D).sort().forEach(function(k){var r=el("tr","",t),p=D[k].in-D[k].out;el("td",dmy(k),r);el("td",fmt(D[k].in),r,"n");el("td",fmt(D[k].out),r,"n");var c=el("td",fmt(p),r,"n");c.style.color=p<0?"#d33":"#1b9a45"});
+var EN=$("ent");EN.textContent="";el("h4","Entries ("+ALL.length+")",EN);var t2=el("table","",EN);
+ALL.forEach(function(e){var r=el("tr","",t2);el("td",dmy(e.date),r);el("td",(e.type=="in"?"+ ":"- ")+e.cat+(e.kg?" ("+e.kg+" kg)":""),r);el("td",fmt(e.amt||0),r,"n");el("td",e.note||"",r);
+var c=el("td","",r),d=el("button","Delete",c,"del");d.onclick=function(){if(!confirm("Meka delete karanna da? "+e.cat+" "+fmt(e.amt||0)))return;deleteDoc(doc(db,"accounts",e.id)).then(load).catch(function(x){alert("Delete wenne nææ: "+(x.code||x.message))})}})}
+
+$("csv").onclick=function(){if(!ALL.length)return;
+var rows=[["Date","Type","Category","Kg","Amount EUR","Note"]].concat(ALL.slice().reverse().map(function(e){return[dmy(e.date),e.type=="in"?"Income":"Expense",e.cat,e.kg||"",(e.amt||0).toFixed(2),e.note||""]}));
+var t="\ufeff"+rows.map(function(w){return w.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}).join(",")}).join("\r\n"),
+u=URL.createObjectURL(new Blob([t],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="accounts-"+$("a").value+"-to-"+$("b").value+".csv";l.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)};
+</script></body></html>
