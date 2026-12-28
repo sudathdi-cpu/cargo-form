@@ -85,6 +85,8 @@ body.locked .bar,body.locked .sheet{display:none}
 .lb .ad{font-size:11pt;white-space:pre-wrap;line-height:1.25;margin-top:1mm;overflow:hidden;height:21mm}
 .lb .ph{font-size:12pt;font-weight:700;margin-top:1mm}
 #cs,#sgok{background:#1b7f3b;color:#fff;border:1px solid #0003;border-radius:6px}#pr,#lmk,#rpdf{background:#1d4f91;color:#fff;border:1px solid #0003;border-radius:6px}#was,#war,#war2,#wss,#wsr{background:#25d366;color:#053b1c;border:1px solid #0003;border-radius:6px}#nw{background:#c62828;color:#fff;border:1px solid #0003;border-radius:6px}button.del{background:#c62828;color:#fff;border:1px solid #0003;border-radius:6px}
+@keyframes bl{0%,100%{background:#c62828}50%{background:#1b7f3b}}
+#cs.unsaved{animation:bl .8s infinite}
 </style></head><body class="locked">
 <div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="war2">WhatsApp to Receiver 2</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
 <div class="bar" id="bar2"><span id="who"></span><button id="cs">Save to cloud</button><button id="co">Saved forms</button><button id="lbo">Labels (stickers)</button><button id="rpo">Report</button><button id="wss">Status to Sender</button><button id="wsr">Status to Receiver</button><button id="lo">Logout</button><span id="cst"></span></div>
@@ -228,7 +230,7 @@ msg("Saving...");
 var dup=C.some(function(x){return x.id!=id&&d.box&&d.box!="BSD"&&x.box==d.box});if(dup&&!confirm(d.box+" Box No eka kalin save wela. Ehemama save karanna da?")){msg("");return}
 if(id)p=setDoc(doc(db,"forms",id),m,{merge:true}).then(function(){return id});
 else{m.created=serverTimestamp();p=addDoc(collection(db,"forms"),m).then(function(r){return r.id})}
-p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}pull();$("rem").style.display="none";msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
+p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}pull();$("cs").classList.remove("unsaved");$("rem").style.display="none";msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
 function load(x){if(!confirm("Meka open karanna da? Dan thiyena form eke save nokala data ain wei."))return;var nd={},d;try{d=JSON.parse(x.d.json)}catch(e){alert("Form eka open karanna ba");return}
 Object.keys(window.D).forEach(function(k){if(k.indexOf("h_")==0)nd[k]=window.D[k]});Object.assign(nd,d);window.D=nd;window.save();try{localStorage.setItem(CK,x.id)}catch(e){}location.reload()}
 function render(){var q=$("cq").value.trim().toLowerCase(),box=$("cls");box.textContent="";var n=0;
@@ -338,6 +340,8 @@ function getRates(fill){getDocs(collection(db,"forms")).then(function(s){s.forEa
 document.getElementById("sheet").addEventListener("input",function(e){var t=e.target,v=t.value;if(!(t.tagName=="TEXTAREA"||(t.tagName=="INPUT"&&(t.type=="text"||t.type=="tel"))))return;var u=v.toUpperCase();if(/^dt2?$/.test(t.dataset.k))u=u.replace(/^0094\s*(\+|00)/,"$1").replace(/^0094\s*0/,"0094");if(u!==v){var a=t.selectionStart-(v.length-u.length);t.value=u;t.setSelectionRange(a,a)}},true);
 fld("wt").addEventListener("input",function(){$("rem").style.display=this.value.trim()?"block":"none"});
 setInterval(function(){["dt","dt2"].forEach(function(k){var e=fld(k);if(!e.value&&document.activeElement!==e)put(k,"0094")})},500);
+document.getElementById("sheet").addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.k;if(e.isTrusted&&k&&k.indexOf("h_")!=0)$("cs").classList.add("unsaved")});
+$("sgok").addEventListener("click",function(){$("cs").classList.add("unsaved")});
 </script>
 <script>new MutationObserver(function(){document.querySelectorAll("button").forEach(function(b){if(/delete/i.test(b.textContent))b.classList.add("del")})}).observe(document.body,{childList:true,subtree:true})</script>
 </body></html>
