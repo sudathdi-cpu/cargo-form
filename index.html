@@ -57,6 +57,10 @@ th{background:#b9bcc0}
 #con div{padding:8px 10px;border-bottom:1px solid #ddd;cursor:pointer}
 #rep{display:none;background:#fff;color:#000;font-size:9pt}
 #rep table{table-layout:auto}#rep td,#rep th{font-size:9pt;padding:1px 3px;height:auto}#rep tr{break-inside:avoid}
+body.viewer .sheet,body.viewer .bar:not(#bar2),body.viewer #bar2>:not(#who):not(#co):not(#sho):not(#lo){display:none!important}
+body.viewer .row button.del,body.viewer #shm input,body.viewer #smk,body.viewer #ssv{display:none!important}
+body.viewer #shm .card{font-size:0}body.viewer #shm .card>button,body.viewer #shm .card>div{font-size:14px}
+#vw{display:none;background:#0007;z-index:30}#vw .card{max-width:520px;max-height:92vh;overflow:auto}#vwt{white-space:pre-wrap;line-height:1.5;margin-bottom:10px}
 @page rp{size:A4;margin:10mm}
 @media print{#rpm,#con,.noprint{display:none!important}body.rp #rep{display:block;page:rp}body.rp .sheet,body.rp #labels{display:none!important}}
 @page{size:A4;margin:0}
@@ -126,6 +130,7 @@ From<input id="r1" type="date">To<input id="r2" type="date">Box No. From<input i
 Round<input id="s0" type="number" min="1" step="1">Box No. From<input id="s1" placeholder="BSD220">Box No. To<input id="s2" placeholder="BSD250">Home delivery (€ / kg)<input id="sh" type="number" step="0.01">Branch (€ / kg)<input id="sb2" type="number" step="0.01">
 <button id="smk">Make list</button> <button id="ssv">Save round</button> <button id="spdf">PDF</button> <button id="scsv">Excel (CSV)</button> <button id="sx">Close</button>
 <div class="err" id="ss" style="color:#222;white-space:pre-line"></div><div id="shv"></div><h2>Saved rounds</h2><div class="list" id="shl"></div></div></div>
+<div class="ov" id="vw"><div class="card"><h2 id="vwh"></h2><div id="vwt"></div><button id="vwx">Close</button></div></div>
 <div id="con"></div><div id="rep"></div>
 <div id="labels"></div>
 <ul id="sug" role="listbox"></ul>
@@ -226,7 +231,8 @@ var app=initializeApp({apiKey:"AIzaSyA8VdgFXhZrHHgO241BGUfS1pT3NXgOU1s",authDoma
 auth=getAuth(app),db=getFirestore(app),CK="bac_cloud_id",all=[],$=function(i){return document.getElementById(i)};
 function msg(t,bad){var e=$("cst");e.textContent=t;e.style.color=bad?"#d33":""}
 function cid(){try{return localStorage.getItem(CK)}catch(e){return null}}
-onAuthStateChanged(auth,function(u){document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";$("lerr").textContent="";if(u){$("lpw").value="";pull();getRates()}});
+var VIEWERS=["sampath@verona.com"],viewer=false;
+onAuthStateChanged(auth,function(u){viewer=!!u&&VIEWERS.indexOf(String(u.email).toLowerCase())>=0;document.body.classList.toggle("viewer",viewer);$("sho").textContent=viewer?"Saved reports":"Shipment report";["cl","shm","rpm","lbm","sgm","vw"].forEach(function(i){$(i).style.display="none"});$("rep").textContent="";document.body.classList.toggle("locked",!u);$("who").textContent=u?u.email:"";$("lerr").textContent="";if(u){$("lpw").value="";pull();getRates()}});
 function login(){$("lerr").textContent="";signInWithEmailAndPassword(auth,$("lem").value.trim(),$("lpw").value).catch(function(e){$("lerr").textContent=e.code=="auth/network-request-failed"?"Internet nææ":"Email ho password waradi"})}
 $("lgo").onclick=login;$("lpw").addEventListener("keydown",function(e){if(e.key=="Enter")login()});
 $("lo").onclick=function(){signOut(auth)};
@@ -237,7 +243,10 @@ var dup=C.some(function(x){return x.id!=id&&d.box&&d.box!="BSD"&&x.box==d.box});
 if(id)p=setDoc(doc(db,"forms",id),m,{merge:true}).then(function(){return id});
 else{m.created=serverTimestamp();p=addDoc(collection(db,"forms"),m).then(function(r){return r.id})}
 p.then(function(i){try{localStorage.setItem(CK,i)}catch(e){}pull();$("cs").classList.remove("unsaved");$("rem").style.display="none";msg("Saved to cloud \u2713 "+new Date().toTimeString().slice(0,5))}).catch(function(e){msg("Save wenne nææ: "+(e.code||e.message),1)})};
-function load(x){if(!confirm("Meka open karanna da? Dan thiyena form eke save nokala data ain wei."))return;var nd={},d;try{d=JSON.parse(x.d.json)}catch(e){alert("Form eka open karanna ba");return}
+function peek(x){var j={};try{j=JSON.parse(x.d.json)}catch(e){}var a=[];for(var c=0;c<2;c++)for(var r=0;r<19+(+j.extra||0);r++){var n=j["i"+c+"_"+r],q=j["q"+c+"_"+r];if(n&&q&&q!="0")a.push("\u2022 "+n+" x "+q)}
+$("vwh").textContent=x.d.box||"(no box)";$("vwt").textContent=["Date: "+String(j.date||"").split("-").reverse().join("/"),"Status: "+(x.d.stat||""),j.hd?"HOME DELIVERY":"",j.wb?"WENNAPPUWA BRANCH":"","","Sender: "+(j.sn||""),"Tel: "+(j.st||""),"Document No: "+(j.sd||""),"Address: "+(j.sa||""),"","Deliver To: "+(j.dn||""),"Tel: "+[j.dt,j.dt2].filter(Boolean).join(" / "),"Address: "+(j.da||""),"","Items:"].concat(a,["","Total Weight: "+(j.wt||"")+" Kg"]).join("\n");$("vw").style.display="flex"}
+$("vwx").onclick=function(){$("vw").style.display="none"};
+function load(x){if(viewer){peek(x);return}if(!confirm("Meka open karanna da? Dan thiyena form eke save nokala data ain wei."))return;var nd={},d;try{d=JSON.parse(x.d.json)}catch(e){alert("Form eka open karanna ba");return}
 Object.keys(window.D).forEach(function(k){if(k.indexOf("h_")==0)nd[k]=window.D[k]});Object.assign(nd,d);window.D=nd;window.save();try{localStorage.setItem(CK,x.id)}catch(e){}location.reload()}
 function render(){var q=$("cq").value.trim().toLowerCase(),box=$("cls");box.textContent="";var n=0;
 all.sort(function(x,y){var m=parseBox(x.d.box),k=parseBox(y.d.box);return((k?k.n:-1)-(m?m.n:-1))||String(y.d.box).localeCompare(String(x.d.box),undefined,{numeric:true})});
@@ -246,8 +255,8 @@ var r=document.createElement("div");r.className="row";var i=document.createEleme
 var b=document.createElement("b");b.textContent=d.box||"(no box)";i.appendChild(b);i.appendChild(document.createElement("br"));
 i.appendChild(document.createTextNode((d.sn||"-")+" \u2192 "+(d.dn||"-")+(d.dt?" ("+d.dt+")":"")));i.appendChild(document.createElement("br"));
 var dt=(d.date||"").split("-").reverse().join("/");i.appendChild(document.createTextNode([dt,d.wt?d.wt+" kg":"",d.stat||"",d.by||""].filter(Boolean).join(" \u00b7 ")));
-var o=document.createElement("button");o.textContent="Open";o.onclick=function(){load(x)};
-var del=document.createElement("button");del.textContent="Delete";del.onclick=function(){if(!confirm("Meka delete karanna da? "+(d.box||"")))return;deleteDoc(doc(db,"forms",x.id)).then(function(){all=all.filter(function(y){return y!==x});if(cid()==x.id)try{localStorage.removeItem(CK)}catch(e){}render()}).catch(function(e){alert("Delete wenne nææ: "+(e.code||e.message))})};
+var o=document.createElement("button");o.textContent=viewer?"View":"Open";o.onclick=function(){load(x)};
+var del=document.createElement("button");del.textContent="Delete";del.className="del";del.onclick=function(){if(!confirm("Meka delete karanna da? "+(d.box||"")))return;deleteDoc(doc(db,"forms",x.id)).then(function(){all=all.filter(function(y){return y!==x});if(cid()==x.id)try{localStorage.removeItem(CK)}catch(e){}render()}).catch(function(e){alert("Delete wenne nææ: "+(e.code||e.message))})};
 r.appendChild(i);r.appendChild(o);r.appendChild(del);box.appendChild(r)});
 if(!n)box.textContent=all.length?"Hoyapu ekak nææ":"Save karapu form nææ"}
 $("co").onclick=function(){$("cl").style.display="flex";$("cq").value="";$("cls").textContent="Loading...";
@@ -356,7 +365,7 @@ function rounds(){return getDocs(collection(db,"forms")).then(function(s){var a=
 function fail(e){$("ss").textContent="Cloud error: "+(e.code||e.message)}
 function drawRounds(){var box=$("shl");box.textContent="";if(!SL.length)box.textContent="Save karapu round nææ";SL.forEach(function(d){var r=node("div","",box);r.className="row";var i=node("div",sums(d)+" | Box "+d.from+" \u2013 "+d.to+" | "+dmy(d.date),r);i.className="info";
 node("button","Open",r).onclick=function(){$("s0").value=d.round;$("s1").value=d.from;$("s2").value=d.to;$("sh").value=d.rh.toFixed(2);$("sb2").value=d.rb.toFixed(2);view(d,"\n(Save karapu list eka)")};
-node("button","Delete",r).onclick=function(){if(!confirm("Round "+d.round+" delete karanna da?"))return;deleteDoc(doc(db,"forms","_ship_"+d.round)).then(rounds).then(function(){view(null);drawRounds()}).catch(fail)}})}
+var dl=node("button","Delete",r);dl.className="del";dl.onclick=function(){if(!confirm("Round "+d.round+" delete karanna da?"))return;deleteDoc(doc(db,"forms","_ship_"+d.round)).then(rounds).then(function(){view(null);drawRounds()}).catch(fail)}})}
 $("sho").onclick=function(){$("shm").style.display="flex";RW=[];view(null);$("sh").value=rr.h.toFixed(2);$("sb2").value=rr.b.toFixed(2);getRates(true);rounds().then(function(a){drawRounds();$("s0").value=a.length?a[0].round+1:1}).catch(fail)};
 $("sx").onclick=function(){$("shm").style.display="none"};
 ["s0","s1","s2","sh","sb2"].forEach(function(i){$(i).addEventListener("input",function(){view(null)})});
