@@ -350,7 +350,7 @@ var SH=null,SL=[],SHD=["Box","Sender","Receiver","Tel","Type","Items","Kg","\u20
 function node(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
 function items(j){var a=[];for(var c=0;c<2;c++)for(var r=0;r<19+(+j.extra||0);r++){var n=j["i"+c+"_"+r],q=j["q"+c+"_"+r];if(n&&q&&q!="0")a.push(n.split(" - ")[0]+" x "+q)}return a.join(", ")}
 function sums(d){var T=[0,0,0,0];d.rows.forEach(function(w){T[0]+=w.n;T[1]+=+w.c[6];T[2]+=+w.c[8];T[3]+=+w.c[9]});return "Round "+d.round+": "+T[0]+" boxes, "+T[1].toFixed(2)+" kg, \u20ac"+T[2].toFixed(2)+" + Tax \u20ac"+T[3].toFixed(2)+" = \u20ac"+(T[2]+T[3]).toFixed(2)}
-function table(d,p){var t=node("table","",p),h=node("tr","",node("thead","",t)),y=node("tbody","",t);SHD.forEach(function(x){node("th",x,h)});d.rows.forEach(function(w){var r=node("tr","",y);w.c.forEach(function(v){node("td",v,r)})})}
+function table(d,p){var t=node("table","",p),h=node("tr","",node("thead","",t)),y=node("tbody","",t);SHD.forEach(function(x,i){if(i!=5)node("th",x,h)});d.rows.forEach(function(w){var r=node("tr","",y);w.c.forEach(function(v,i){if(i!=5)node("td",v,r)})})}
 function view(d,note){SH=d;$("shv").textContent="";if(d)table(d,$("shv"));$("ss").textContent=d?sums(d)+(note||""):""}
 function rounds(){return getDocs(collection(db,"forms")).then(function(s){var a=[];s.forEach(function(d){if(d.id.indexOf("_ship_")!=0)return;try{a.push(JSON.parse(d.data().json))}catch(e){}});SL=a.sort(function(x,y){return y.round-x.round});return SL})}
 function fail(e){$("ss").textContent="Cloud error: "+(e.code||e.message)}
