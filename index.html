@@ -51,6 +51,7 @@ th{background:#b9bcc0}
 .sigpic{position:absolute;left:0;bottom:0;width:45mm;height:12mm;object-fit:contain}
 #sgm{display:none;background:#0007}#sgm .card{max-width:760px}
 #sgc{display:block;width:100%;aspect-ratio:3/1;border:2px dashed #888;border-radius:6px;background:#fff;touch-action:none;margin-bottom:10px}
+#shm{display:none;background:#0007}#shm .card{max-width:960px;max-height:95vh;overflow:auto}#shv{overflow:auto;max-height:40vh;margin:6px 0}#shv table{table-layout:auto;font-size:12px}#shv td,#shv th{font-size:12px;padding:2px 4px;height:auto}
 #rpm{display:none;background:#0007}#rpm .card{max-width:420px}
 #con{position:absolute;display:none;z-index:6;background:#fff;color:#000;border:1px solid #555;box-shadow:0 4px 12px #0004;max-height:300px;overflow:auto;font-size:14px;max-width:92vw}
 #con div{padding:8px 10px;border-bottom:1px solid #ddd;cursor:pointer}
@@ -59,7 +60,7 @@ th{background:#b9bcc0}
 @page rp{size:A4;margin:10mm}
 @media print{#rpm,#con,.noprint{display:none!important}body.rp #rep{display:block;page:rp}body.rp .sheet,body.rp #labels{display:none!important}}
 @page{size:A4;margin:0}
-@media print{.bar,#sug,#login,#cl,#lbm,#sgm{display:none!important}#labels{display:none}body.pl #labels{display:block;position:static}body.pl .sheet{display:none!important}body{background:#fff}.sheet{zoom:var(--pz,1)!important;margin:0 auto;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
+@media print{.bar,#sug,#login,#cl,#lbm,#sgm,#shm{display:none!important}#labels{display:none}body.pl #labels{display:block;position:static}body.pl .sheet{display:none!important}body{background:#fff}.sheet{zoom:var(--pz,1)!important;margin:0 auto;min-height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}input:focus,[contenteditable]:focus,textarea:focus{outline:0;background-color:transparent}}
 .ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:12px}
 body:not(.locked) #login{display:none}
 body.locked .bar,body.locked .sheet{display:none}
@@ -89,7 +90,8 @@ body.locked .bar,body.locked .sheet{display:none}
 #cs.unsaved{animation:bl .8s infinite}
 </style></head><body class="locked">
 <div class="bar"><button id="pr">Print / Save PDF</button><button id="was">WhatsApp to Sender</button><button id="war">WhatsApp to Receiver</button><button id="war2">WhatsApp to Receiver 2</button><button id="add">Add row</button><button id="nw">New form</button><button id="sb">Save backup</button><button id="lb">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden><span id="net"></span></div>
-<div class="bar" id="bar2"><span id="who"></span><button id="cs">Save to cloud</button><button id="co">Saved forms</button><button id="lbo">Labels (stickers)</button><button id="rpo">Report</button><button id="wss">Status to Sender</button><button id="wsr">Status to Receiver</button><button id="lo">Logout</button><span id="cst"></span></div>
+<div class="bar" id="bar2"><span id="who"></span><button id="cs">Save to cloud</button><button id="co">Saved forms</button><button id="lbo">Labels (stickers)</button><button id="rpo">Report</button><button id="sho">Shipment report</button><button id="wss">Status to Sender</button><button id="wsr">Status to Receiver</button><button id="lo">Logout</button><span id="cst"></span></div>
+<div class="bar"><b>Customer price (€ / kg):</b><label>Home delivery <input id="cph" type="number" step="0.01" min="0" style="width:20mm;background:#fff;border:1px solid #888"></label><label>Wennappuwa branch <input id="cpb" type="number" step="0.01" min="0" style="width:20mm;background:#fff;border:1px solid #888"></label><button id="cps">Save price</button></div>
 <div class="sheet" id="sheet">
 <div class="head"><h1 contenteditable data-k="h_t">BRESCIA AIR CARGO</h1><div contenteditable data-k="h_a">SD WORLD, VIA SAN FAUSTINO, N. 27A,<br>BRESCIA</div></div>
 <div class="hot"><span class="tag">Hotline / WhatsApp</span> <span><span contenteditable data-k="h_p1">327 084 8349</span></span><br><span><span contenteditable data-k="h_p2">351 358 5306</span></span><br><span><span contenteditable data-k="h_p3">334 191 0766</span></span></div>
@@ -120,6 +122,10 @@ body.locked .bar,body.locked .sheet{display:none}
 From<input id="r1" type="date">To<input id="r2" type="date">Box No. From<input id="r3" placeholder="BSD10">Box No. To<input id="r4" placeholder="BSD30">Home delivery (€ / kg)<input id="rh" type="number" step="0.01">Branch (€ / kg)<input id="rb" type="number" step="0.01">
 <div class="err" id="rs" style="color:#222;white-space:pre-line"></div>
 <button id="rgo">Make report</button> <button id="rpdf">PDF</button> <button id="rcsv">Excel (CSV)</button> <button id="rx">Close</button></div></div>
+<div class="ov" id="shm"><div class="card"><h2>Shipment report</h2>
+Round<input id="s0" type="number" min="1" step="1">Box No. From<input id="s1" placeholder="BSD220">Box No. To<input id="s2" placeholder="BSD250">Home delivery (€ / kg)<input id="sh" type="number" step="0.01">Branch (€ / kg)<input id="sb2" type="number" step="0.01">
+<button id="smk">Make list</button> <button id="ssv">Save round</button> <button id="spdf">PDF</button> <button id="scsv">Excel (CSV)</button> <button id="sx">Close</button>
+<div class="err" id="ss" style="color:#222;white-space:pre-line"></div><div id="shv"></div><h2>Saved rounds</h2><div class="list" id="shl"></div></div></div>
 <div id="con"></div><div id="rep"></div>
 <div id="labels"></div>
 <ul id="sug" role="listbox"></ul>
@@ -293,8 +299,9 @@ function sw(k){var t=fld(k).value.trim(),p=t.replace(/\D/g,"");if(p.length<9){al
 if(t.charAt(0)!="+"){if(p.indexOf("00")==0)p=p.slice(2);else if(p.length==10&&p.charAt(0)=="0")p="94"+p.slice(1);else if(!(p.length>=11&&/^(39|94)/.test(p)))p="39"+p}
 window.open("https://wa.me/"+p+"?text="+encodeURIComponent("*BRESCIA AIR CARGO*\nBox No: "+fld("box").value+(count(fld("bn").value)>1?" ("+boxes(fld("box").value,fld("bn").value).join(", ")+")":"")+"\nShipment status: *"+fld("stat").value+"*"),"_blank")}
 $("wss").onclick=function(){sw("st")};$("wsr").onclick=function(){sw("dt")};
-var rt={h:5,b:4.5};try{rt=JSON.parse(localStorage.getItem("bac_rates"))||rt}catch(e){}
-$("rpo").onclick=function(){$("rpm").style.display="flex";getRates(true);$("rh").value=rt.h.toFixed(2);$("rb").value=rt.b.toFixed(2);$("rs").textContent=""};
+var cr={h:5,b:4.5},rr={h:4,b:3.5};try{cr=JSON.parse(localStorage.getItem("bac_crates"))||cr;rr=JSON.parse(localStorage.getItem("bac_rrates"))||rr}catch(e){}
+function showCr(){$("cph").value=cr.h.toFixed(2);$("cpb").value=cr.b.toFixed(2)}showCr();
+$("rpo").onclick=function(){$("rpm").style.display="flex";getRates(true);$("rh").value=rr.h.toFixed(2);$("rb").value=rr.b.toFixed(2);$("rs").textContent=""};
 $("rx").onclick=function(){$("rpm").style.display="none"};
 ["r1","r2","r3","r4","rh","rb"].forEach(function(i){$(i).addEventListener("input",function(){RW=[];$("rs").textContent=""})});
 function dmy(d){return d.split("-").reverse().join("/")}
@@ -304,7 +311,7 @@ if(!(useD||useB)||(useD&&(!a||!b||a>b))||(useB&&(!p||!q||p.p!=q.p))||!(h>=0)||!(
 var lo=useB?Math.min(p.n,q.n):0,hi=useB?Math.max(p.n,q.n):0;
 RL=[useD?dmy(a)+" \u2013 "+dmy(b):"",useB?"Box "+p.p+lo+" \u2013 "+p.p+hi:""].filter(Boolean).join(", ");
 RN="report-"+[useD?a+"-to-"+b:"",useB?p.p+lo+"-"+p.p+hi:""].filter(Boolean).join("-");
-rt={h:h,b:br};saveRates();st.textContent="Loading...";RW=[];
+rr={h:h,b:br};saveRates("rr",rr);st.textContent="Loading...";RW=[];
 forms().then(function(all){var T={h:[0,0,0,0],b:[0,0,0,0]},no=[];
 all.filter(function(x){var n=parseBox(x.box);return(!useD||(x.j.date>=a&&x.j.date<=b))&&(!useB||(n&&n.p==p.p&&n.n>=lo&&n.n<=hi))}).sort(function(x,y){var m=parseBox(x.box),k=parseBox(y.box);return((k?k.n:-1)-(m?m.n:-1))||String(y.box).localeCompare(String(x.box),undefined,{numeric:true})}).forEach(function(x){var j=x.j,t=j.hd?"h":"b",kg=parseFloat(String(j.wt||"").replace(",","."))||0,r=j.hd?h:br,am=Math.round(kg*r*100)/100;
 var nb=count(j.bn);T[t][0]+=nb;T[t][1]+=kg;T[t][2]+=am;var tx=num(j.tax);T[t][3]+=tx;if(!kg)no.push(x.box);
@@ -329,14 +336,48 @@ var t="\ufeff"+[HD].concat(RW).map(function(w){return w.map(function(v){v=String
 function num(v){return parseFloat(String(v||"").replace(/[^0-9.,]/g,"").replace(",","."))||0}
 function count(v){return Math.min(26,Math.max(1,parseInt(v,10)||1))}
 function boxes(b,v){var n=count(v),a=[];if(n==1)return[b];for(var i=0;i<n;i++)a.push(b+"-"+String.fromCharCode(65+i));return a}
-setInterval(function(){var tx=num(fld("tax").value),kg=num(fld("wt").value),h=fld("hd").checked,r=h?rt.h:rt.b,n=count(fld("bn").value),
+setInterval(function(){var tx=num(fld("tax").value),kg=num(fld("wt").value),h=fld("hd").checked,r=h?cr.h:cr.b,n=count(fld("bn").value),
 m=kg>0?(h?"Home delivery":"Branch")+": "+kg+" kg \u00d7 \u20ac"+r.toFixed(2)+" = \u20ac"+(Math.round(kg*r*100)/100).toFixed(2)+(tx?" + Tax \u20ac"+tx.toFixed(2)+" = Total \u20ac"+((Math.round(kg*r*100)+Math.round(tx*100))/100).toFixed(2):""):(tx?"Tax: \u20ac"+tx.toFixed(2):""),
 l=n>1?boxes(fld("box").value.trim(),n).join(", "):"";
 if($("amt").textContent!=m)$("amt").textContent=m;if($("bxl").textContent!=l)$("bxl").textContent=l},400);
 
 function phoneHit(d,q){var n=q.replace(/\D/g,"").replace(/^0+/,""),j={};if(n.length<4||/[a-z]/.test(q))return false;try{j=JSON.parse(d.json)}catch(e){}return[d.st,d.dt,j.dt2].some(function(v){return String(v||"").replace(/\D/g,"").indexOf(n)>=0})}
-function saveRates(){try{localStorage.setItem("bac_rates",JSON.stringify(rt))}catch(e){}setDoc(doc(db,"forms","_rates"),{h:rt.h,b:rt.b}).catch(function(e){alert("Rates cloud ekata save wune nææ: "+(e.code||e.message))})}
-function getRates(fill){getDocs(collection(db,"forms")).then(function(s){s.forEach(function(d){var x=d.data();if(d.id=="_rates"&&x.h>=0&&x.b>=0){rt={h:+x.h,b:+x.b};try{localStorage.setItem("bac_rates",JSON.stringify(rt))}catch(e){}if(fill){$("rh").value=rt.h.toFixed(2);$("rb").value=rt.b.toFixed(2)}}})}).catch(function(){})}
+function saveRates(k,v){try{localStorage.setItem("bac_"+k+"ates",JSON.stringify(v))}catch(e){}return setDoc(doc(db,"forms","_"+k+"ates"),{h:v.h,b:v.b}).catch(function(e){alert("Price cloud ekata save wune nææ: "+(e.code||e.message));throw e})}
+function getRates(fill){getDocs(collection(db,"forms")).then(function(s){s.forEach(function(d){var x=d.data();if(!(x.h>=0&&x.b>=0))return;var v={h:+x.h,b:+x.b},k;if(d.id=="_crates"){cr=v;k="cr";showCr()}else if(d.id=="_rrates"){rr=v;k="rr";if(fill){$("rh").value=v.h.toFixed(2);$("rb").value=v.b.toFixed(2);$("sh").value=v.h.toFixed(2);$("sb2").value=v.b.toFixed(2)}}else return;try{localStorage.setItem("bac_"+k+"ates",JSON.stringify(v))}catch(e){}})}).catch(function(){})}
+$("cps").onclick=function(){var h=parseFloat($("cph").value),b=parseFloat($("cpb").value);if(!(h>=0&&b>=0)){alert("Price eka hariyata denna");return}cr={h:h,b:b};saveRates("cr",cr).then(function(){showCr();msg("Price saved \u2713")}).catch(function(){})};
+
+var SH=null,SL=[],SHD=["Box","Sender","Receiver","Tel","Type","Items","Kg","\u20ac/kg","\u20ac","Tax \u20ac","Total \u20ac"];
+function node(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
+function items(j){var a=[];for(var c=0;c<2;c++)for(var r=0;r<19+(+j.extra||0);r++){var n=j["i"+c+"_"+r],q=j["q"+c+"_"+r];if(n&&q&&q!="0")a.push(n.split(" - ")[0]+" x "+q)}return a.join(", ")}
+function sums(d){var T=[0,0,0,0];d.rows.forEach(function(w){T[0]+=w.n;T[1]+=+w.c[6];T[2]+=+w.c[8];T[3]+=+w.c[9]});return "Round "+d.round+": "+T[0]+" boxes, "+T[1].toFixed(2)+" kg, \u20ac"+T[2].toFixed(2)+" + Tax \u20ac"+T[3].toFixed(2)+" = \u20ac"+(T[2]+T[3]).toFixed(2)}
+function table(d,p){var t=node("table","",p),h=node("tr","",node("thead","",t)),y=node("tbody","",t);SHD.forEach(function(x){node("th",x,h)});d.rows.forEach(function(w){var r=node("tr","",y);w.c.forEach(function(v){node("td",v,r)})})}
+function view(d,note){SH=d;$("shv").textContent="";if(d)table(d,$("shv"));$("ss").textContent=d?sums(d)+(note||""):""}
+function rounds(){return getDocs(collection(db,"forms")).then(function(s){var a=[];s.forEach(function(d){if(d.id.indexOf("_ship_")!=0)return;try{a.push(JSON.parse(d.data().json))}catch(e){}});SL=a.sort(function(x,y){return y.round-x.round});return SL})}
+function fail(e){$("ss").textContent="Cloud error: "+(e.code||e.message)}
+function drawRounds(){var box=$("shl");box.textContent="";if(!SL.length)box.textContent="Save karapu round nææ";SL.forEach(function(d){var r=node("div","",box);r.className="row";var i=node("div",sums(d)+" | Box "+d.from+" \u2013 "+d.to+" | "+dmy(d.date),r);i.className="info";
+node("button","Open",r).onclick=function(){$("s0").value=d.round;$("s1").value=d.from;$("s2").value=d.to;$("sh").value=d.rh.toFixed(2);$("sb2").value=d.rb.toFixed(2);view(d,"\n(Save karapu list eka)")};
+node("button","Delete",r).onclick=function(){if(!confirm("Round "+d.round+" delete karanna da?"))return;deleteDoc(doc(db,"forms","_ship_"+d.round)).then(rounds).then(function(){view(null);drawRounds()}).catch(fail)}})}
+$("sho").onclick=function(){$("shm").style.display="flex";RW=[];view(null);$("sh").value=rr.h.toFixed(2);$("sb2").value=rr.b.toFixed(2);getRates(true);rounds().then(function(a){drawRounds();$("s0").value=a.length?a[0].round+1:1}).catch(fail)};
+$("sx").onclick=function(){$("shm").style.display="none"};
+["s0","s1","s2","sh","sb2"].forEach(function(i){$(i).addEventListener("input",function(){view(null)})});
+$("smk").onclick=function(){var n=+$("s0").value,p=parseBox($("s1").value),q=parseBox($("s2").value),h=parseFloat($("sh").value),b=parseFloat($("sb2").value);
+if(!(n>=1&&n%1==0)||!p||!q||p.p!=q.p||!(h>=0&&b>=0)){view(null);$("ss").textContent="Round, Box From/To saha price hariyata denna";return}
+var lo=Math.min(p.n,q.n),hi=Math.max(p.n,q.n);rr={h:h,b:b};saveRates("rr",rr).catch(function(){});view(null);$("ss").textContent="Loading...";
+Promise.all([forms(),rounds()]).then(function(a){var seen={},rows=[],zero=[],dup=[],twice=[],miss=[];
+a[0].map(function(x){return{x:x,b:parseBox(x.box)}}).filter(function(o){return o.b&&o.b.p==p.p&&o.b.n>=lo&&o.b.n<=hi}).sort(function(u,v){return u.b.n-v.b.n}).forEach(function(o){var x=o.x,j=x.j,r=j.hd?h:b,kg=num(j.wt),am=Math.round(kg*r*100)/100,tx=num(j.tax),nb=count(j.bn),k=o.b.n;
+if(seen[k])twice.push(x.box);seen[k]=1;if(!kg)zero.push(x.box);
+if(a[1].some(function(d){return d.round!=n&&d.rows.some(function(w){return w.k==p.p+k})}))dup.push(x.box);
+rows.push({k:p.p+k,n:nb,c:[nb>1?boxes(x.box,nb).join(", "):x.box,j.sn||"",j.dn||"",[j.dt,j.dt2].filter(Boolean).join(" / "),j.hd?"Home":"Branch",items(j),kg.toFixed(2),r.toFixed(2),am.toFixed(2),tx.toFixed(2),(am+tx).toFixed(2)]})});
+if(!rows.length){$("ss").textContent="Me range ekata save karapu form nææ";return}
+for(var i=lo;i<=hi;i++)if(!seen[i])miss.push(p.p+i);
+var t=new Date();t.setMinutes(t.getMinutes()-t.getTimezoneOffset());
+view({round:n,from:p.p+lo,to:p.p+hi,rh:h,rb:b,date:t.toISOString().slice(0,10),rows:rows},(miss.length?"\nSave karala nææ: "+miss.join(", "):"")+(zero.length?"\nBara nææ: "+zero.join(", "):"")+(twice.length?"\nEka Box No eka dekak: "+twice.join(", "):"")+(dup.length?"\nKalin round ekaka thiyenawa: "+dup.join(", "):""))}).catch(fail)};
+$("ssv").onclick=function(){var d=SH;if(!d){$("ss").textContent="Mulin Make list click karanna";return}
+rounds().then(function(a){if(a.some(function(x){return x.round==d.round})&&!confirm("Round "+d.round+" kalin save wela. Uda save karanna da?"))return;
+return setDoc(doc(db,"forms","_ship_"+d.round),{json:JSON.stringify(d),by:auth.currentUser.email}).then(rounds).then(function(){drawRounds();$("ss").textContent=sums(d)+"\nRound "+d.round+" saved \u2713"})}).catch(fail)};
+$("spdf").onclick=function(){if(!SH){$("ss").textContent="Mulin Make list click karanna";return}var R=$("rep");R.textContent="";node("h2","BRESCIA AIR CARGO \u2013 Shipment report, Round "+SH.round,R);node("p","Box "+SH.from+" \u2013 "+SH.to+", "+dmy(SH.date),R);table(SH,R);node("h3",sums(SH),R);RN="shipment-round-"+SH.round;document.body.classList.remove("pl");document.body.classList.add("rp");window.print()};
+$("scsv").onclick=function(){if(!SH){$("ss").textContent="Mulin Make list click karanna";return}
+var t="\ufeff"+[SHD].concat(SH.rows.map(function(w){return w.c})).map(function(w){return w.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(",")}).join("\r\n"),u=URL.createObjectURL(new Blob([t],{type:"text/csv"})),l=document.createElement("a");l.href=u;l.download="shipment-round-"+SH.round+".csv";l.click();setTimeout(function(){URL.revokeObjectURL(u)},3000)};
 document.getElementById("sheet").addEventListener("input",function(e){var t=e.target,v=t.value;if(!(t.tagName=="TEXTAREA"||(t.tagName=="INPUT"&&(t.type=="text"||t.type=="tel"))))return;var u=v.toUpperCase();if(/^dt2?$/.test(t.dataset.k))u=u.replace(/^0094\s*(\+|00)/,"$1").replace(/^0094\s*0/,"0094");if(u!==v){var a=t.selectionStart-(v.length-u.length);t.value=u;t.setSelectionRange(a,a)}},true);
 fld("wt").addEventListener("input",function(){$("rem").style.display=this.value.trim()?"block":"none"});
 setInterval(function(){["dt","dt2"].forEach(function(k){var e=fld(k);if(!e.value&&document.activeElement!==e)put(k,"0094")})},500);
